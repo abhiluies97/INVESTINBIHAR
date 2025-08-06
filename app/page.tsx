@@ -1,0 +1,638 @@
+'use client'
+
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Badge } from "@/components/ui/badge"
+import { Calendar, TrendingUp, DollarSign, MapPin, Users, Globe, Search, Megaphone, FileText, Building, HandHeart, Briefcase, Download, Phone, Mail, ExternalLink, ChevronRight, Factory, Shirt, Sun, Monitor, GraduationCap, Camera, Truck, ArrowRight, Star, Award, Target } from 'lucide-react'
+import Link from "next/link"
+import { useEffect, useState } from "react"
+
+// Counter Animation Component
+function AnimatedCounter({ end, duration = 2000, suffix = "" }: { end: number, duration?: number, suffix?: string }) {
+  const [count, setCount] = useState(0)
+
+  useEffect(() => {
+    let startTime: number
+    let animationFrame: number
+
+    const animate = (currentTime: number) => {
+      if (!startTime) startTime = currentTime
+      const progress = Math.min((currentTime - startTime) / duration, 1)
+      
+      setCount(Math.floor(progress * end))
+      
+      if (progress < 1) {
+        animationFrame = requestAnimationFrame(animate)
+      }
+    }
+
+    animationFrame = requestAnimationFrame(animate)
+    return () => cancelAnimationFrame(animationFrame)
+  }, [end, duration])
+
+  return <span>{count}{suffix}</span>
+}
+
+export default function InvestBiharLanding() {
+  const [isVisible, setIsVisible] = useState(false)
+
+  useEffect(() => {
+    setIsVisible(true)
+  }, [])
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100">
+      {/* Header */}
+      <header className="fixed top-0 w-full z-50 backdrop-blur-md bg-white/80 border-b border-white/20 shadow-lg">
+        <div className="container mx-auto px-4 py-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-8">
+              <div className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+                INVEST in BIHAR
+              </div>
+              <nav className="hidden lg:flex space-x-6">
+                <Link href="#" className="text-gray-700 hover:text-blue-600 transition-all duration-300 hover:scale-105">Home</Link>
+                <Link href="#sectors" className="text-gray-700 hover:text-blue-600 transition-all duration-300 hover:scale-105">Investible Sectors</Link>
+                <Link href="#policies" className="text-gray-700 hover:text-blue-600 transition-all duration-300 hover:scale-105">Policies</Link>
+                <Link href="#services" className="text-gray-700 hover:text-blue-600 transition-all duration-300 hover:scale-105">Services</Link>
+                <Link href="#resources" className="text-gray-700 hover:text-blue-600 transition-all duration-300 hover:scale-105">Resources</Link>
+                <Link href="#contact" className="text-gray-700 hover:text-blue-600 transition-all duration-300 hover:scale-105">Contact</Link>
+              </nav>
+            </div>
+            <Link href="https://calendly.com/abhiluies/book-an-appointment-invest-bihar-support-desk" target="_blank" rel="noopener noreferrer">
+              <Button className="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+                <Calendar className="w-4 h-4 mr-2" />
+                BOOK AN APPOINTMENT
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      {/* Hero Section */}
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        {/* Background with animated gradient */}
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-900 via-blue-800 to-indigo-900">
+          <div className="absolute inset-0 bg-[url('/modern-city-sunset.png')] bg-cover bg-center opacity-20"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-blue-900/80 to-transparent"></div>
+        </div>
+
+        {/* Floating elements */}
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-blue-400/10 rounded-full blur-3xl animate-pulse"></div>
+          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-indigo-400/10 rounded-full blur-3xl animate-pulse delay-1000"></div>
+        </div>
+
+        <div className="container mx-auto px-4 relative z-10">
+          <div className={`max-w-6xl mx-auto text-center transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+            {/* Glassmorphism card for hero content */}
+            <div className="backdrop-blur-xl bg-white/10 rounded-3xl border border-white/20 shadow-2xl p-8 lg:p-12 mb-8">
+              <div className="inline-flex items-center space-x-2 bg-orange-500/20 backdrop-blur-sm rounded-full px-4 py-2 mb-6 border border-orange-300/30">
+                <Star className="w-4 h-4 text-orange-400" />
+                <span className="text-orange-100 text-sm font-medium">India's Fastest Growing State</span>
+              </div>
+              
+              <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 text-white leading-tight">
+                BIHAR: A LAND OF
+                <br />
+                <span className="bg-gradient-to-r from-orange-400 via-yellow-400 to-orange-500 bg-clip-text text-transparent animate-pulse">
+                  EMERGING OPPORTUNITIES
+                </span>
+              </h1>
+              
+              <p className="text-xl lg:text-2xl mb-8 text-blue-100 max-w-3xl mx-auto leading-relaxed">
+                Positioned at the Heart of India's Growth Story
+                <br />
+                <span className="text-lg text-blue-200">Where tradition meets innovation, and opportunities are limitless</span>
+              </p>
+
+              {/* Animated statistics */}
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+                <div className="backdrop-blur-md bg-white/10 rounded-2xl p-6 border border-white/20 hover:bg-white/20 transition-all duration-300 hover:scale-105 group">
+                  <TrendingUp className="w-8 h-8 text-orange-400 mb-3 mx-auto group-hover:scale-110 transition-transform duration-300" />
+                  <div className="text-3xl font-bold text-white mb-1">
+                    <AnimatedCounter end={7} suffix=".1%" />
+                  </div>
+                  <div className="text-sm text-blue-200">GSDP Growth (FY25)</div>
+                </div>
+                
+                <div className="backdrop-blur-md bg-white/10 rounded-2xl p-6 border border-white/20 hover:bg-white/20 transition-all duration-300 hover:scale-105 group">
+                  <DollarSign className="w-8 h-8 text-orange-400 mb-3 mx-auto group-hover:scale-110 transition-transform duration-300" />
+                  <div className="text-3xl font-bold text-white mb-1">
+                    ₹<AnimatedCounter end={120000} />+ Cr
+                  </div>
+                  <div className="text-sm text-blue-200">Investments Grounded</div>
+                </div>
+                
+                <div className="backdrop-blur-md bg-white/10 rounded-2xl p-6 border border-white/20 hover:bg-white/20 transition-all duration-300 hover:scale-105 group">
+                  <MapPin className="w-8 h-8 text-orange-400 mb-3 mx-auto group-hover:scale-110 transition-transform duration-300" />
+                  <div className="text-2xl font-bold text-white mb-1">Gateway</div>
+                  <div className="text-sm text-blue-200">to Nepal & Bangladesh</div>
+                </div>
+                
+                <div className="backdrop-blur-md bg-white/10 rounded-2xl p-6 border border-white/20 hover:bg-white/20 transition-all duration-300 hover:scale-105 group">
+                  <Users className="w-8 h-8 text-orange-400 mb-3 mx-auto group-hover:scale-110 transition-transform duration-300" />
+                  <div className="text-3xl font-bold text-white mb-1">
+                    <AnimatedCounter end={58} />%
+                  </div>
+                  <div className="text-sm text-blue-200">Population under 25</div>
+                </div>
+              </div>
+
+              {/* CTA Buttons */}
+              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <Link href="https://calendly.com/abhiluies/book-an-appointment-invest-bihar-support-desk" target="_blank" rel="noopener noreferrer">
+                  <Button size="lg" className="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white shadow-2xl hover:shadow-orange-500/25 transition-all duration-300 hover:scale-105 text-lg px-8 py-4">
+                    <Calendar className="w-5 h-5 mr-2" />
+                    BOOK AN APPOINTMENT
+                    <ArrowRight className="w-5 h-5 ml-2" />
+                  </Button>
+                </Link>
+                <Button size="lg" variant="outline" className="border-2 border-white/30 hover:bg-white/10 backdrop-blur-sm transition-all duration-300 hover:scale-105 text-lg px-8 py-4 text-black">
+                  Explore Opportunities
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Scroll indicator */}
+        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+          <div className="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center">
+            <div className="w-1 h-3 bg-white/50 rounded-full mt-2 animate-pulse"></div>
+          </div>
+        </div>
+      </section>
+
+      {/* Key Highlights */}
+      <section className="py-20 relative">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <div className="inline-flex items-center space-x-2 bg-blue-100 rounded-full px-4 py-2 mb-4">
+              <Award className="w-4 h-4 text-blue-600" />
+              <span className="text-blue-800 text-sm font-medium">Key Highlights</span>
+            </div>
+            <h2 className="text-4xl lg:text-5xl font-bold mb-4 bg-gradient-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent">
+              Why Choose Bihar?
+            </h2>
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+              Discover the compelling reasons that make Bihar India's most promising investment destination
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="group">
+              <div className="backdrop-blur-xl bg-white/60 rounded-3xl border border-white/20 shadow-xl hover:shadow-2xl transition-all duration-500 hover:scale-105 p-8 h-full">
+                <div className="flex items-center space-x-4 mb-6">
+                  <div className="p-3 bg-gradient-to-r from-blue-500 to-blue-600 rounded-2xl group-hover:scale-110 transition-transform duration-300">
+                    <TrendingUp className="w-8 h-8 text-white" />
+                  </div>
+                  <div>
+                    <h3 className="text-2xl font-bold text-gray-800">Fast Growth</h3>
+                    <div className="w-12 h-1 bg-gradient-to-r from-blue-500 to-blue-600 rounded-full mt-1"></div>
+                  </div>
+                </div>
+                <div className="text-3xl font-bold text-blue-600 mb-2">7.1% GSDP Growth</div>
+                <p className="text-gray-600 leading-relaxed">Projected in FY 2024-25, positioning Bihar as a key driver of India's economic engine with sustained momentum.</p>
+              </div>
+            </div>
+
+            <div className="group">
+              <div className="backdrop-blur-xl bg-white/60 rounded-3xl border border-white/20 shadow-xl hover:shadow-2xl transition-all duration-500 hover:scale-105 p-8 h-full">
+                <div className="flex items-center space-x-4 mb-6">
+                  <div className="p-3 bg-gradient-to-r from-green-500 to-green-600 rounded-2xl group-hover:scale-110 transition-transform duration-300">
+                    <DollarSign className="w-8 h-8 text-white" />
+                  </div>
+                  <div>
+                    <h3 className="text-2xl font-bold text-gray-800">Strong Investment Base</h3>
+                    <div className="w-12 h-1 bg-gradient-to-r from-green-500 to-green-600 rounded-full mt-1"></div>
+                  </div>
+                </div>
+                <div className="text-3xl font-bold text-green-600 mb-2">₹1.2 Lakh Cr+</div>
+                <p className="text-gray-600 leading-relaxed">Investments already grounded with MSMEs and new-age industries experiencing rapid growth across sectors.</p>
+              </div>
+            </div>
+
+            <div className="group">
+              <div className="backdrop-blur-xl bg-white/60 rounded-3xl border border-white/20 shadow-xl hover:shadow-2xl transition-all duration-500 hover:scale-105 p-8 h-full">
+                <div className="flex items-center space-x-4 mb-6">
+                  <div className="p-3 bg-gradient-to-r from-purple-500 to-purple-600 rounded-2xl group-hover:scale-110 transition-transform duration-300">
+                    <MapPin className="w-8 h-8 text-white" />
+                  </div>
+                  <div>
+                    <h3 className="text-2xl font-bold text-gray-800">Strategic Location</h3>
+                    <div className="w-12 h-1 bg-gradient-to-r from-purple-500 to-purple-600 rounded-full mt-1"></div>
+                  </div>
+                </div>
+                <div className="text-xl font-bold text-purple-600 mb-2">Gateway to South Asia</div>
+                <p className="text-gray-600 leading-relaxed">Prime access to Nepal, Bangladesh, and Eastern India via Eastern Freight Corridor and modern infrastructure.</p>
+              </div>
+            </div>
+
+            <div className="group">
+              <div className="backdrop-blur-xl bg-white/60 rounded-3xl border border-white/20 shadow-xl hover:shadow-2xl transition-all duration-500 hover:scale-105 p-8 h-full">
+                <div className="flex items-center space-x-4 mb-6">
+                  <div className="p-3 bg-gradient-to-r from-orange-500 to-orange-600 rounded-2xl group-hover:scale-110 transition-transform duration-300">
+                    <Users className="w-8 h-8 text-white" />
+                  </div>
+                  <div>
+                    <h3 className="text-2xl font-bold text-gray-800">Youthful Workforce</h3>
+                    <div className="w-12 h-1 bg-gradient-to-r from-orange-500 to-orange-600 rounded-full mt-1"></div>
+                  </div>
+                </div>
+                <div className="text-3xl font-bold text-orange-600 mb-2">58% under 25</div>
+                <p className="text-gray-600 leading-relaxed">Dynamic talent pool skilled in IT, Agritech, Manufacturing, and Services with continuous upskilling initiatives.</p>
+              </div>
+            </div>
+
+            <div className="group">
+              <div className="backdrop-blur-xl bg-white/60 rounded-3xl border border-white/20 shadow-xl hover:shadow-2xl transition-all duration-500 hover:scale-105 p-8 h-full">
+                <div className="flex items-center space-x-4 mb-6">
+                  <div className="p-3 bg-gradient-to-r from-red-500 to-red-600 rounded-2xl group-hover:scale-110 transition-transform duration-300">
+                    <Globe className="w-8 h-8 text-white" />
+                  </div>
+                  <div>
+                    <h3 className="text-2xl font-bold text-gray-800">Rising Exports</h3>
+                    <div className="w-12 h-1 bg-gradient-to-r from-red-500 to-red-600 rounded-full mt-1"></div>
+                  </div>
+                </div>
+                <div className="text-3xl font-bold text-red-600 mb-2">22% YoY Growth</div>
+                <p className="text-gray-600 leading-relaxed">Impressive export growth in FY 2023-24, specializing in Agro, Leather, Textile, and Engineering products.</p>
+              </div>
+            </div>
+
+            <div className="group">
+              <div className="backdrop-blur-xl bg-white/60 rounded-3xl border border-white/20 shadow-xl hover:shadow-2xl transition-all duration-500 hover:scale-105 p-8 h-full">
+                <div className="flex items-center space-x-4 mb-6">
+                  <div className="p-3 bg-gradient-to-r from-indigo-500 to-indigo-600 rounded-2xl group-hover:scale-110 transition-transform duration-300">
+                    <Target className="w-8 h-8 text-white" />
+                  </div>
+                  <div>
+                    <h3 className="text-2xl font-bold text-gray-800">Business Friendly</h3>
+                    <div className="w-12 h-1 bg-gradient-to-r from-indigo-500 to-indigo-600 rounded-full mt-1"></div>
+                  </div>
+                </div>
+                <div className="text-xl font-bold text-indigo-600 mb-2">#1 in Eastern Region</div>
+                <p className="text-gray-600 leading-relaxed">Leading in Ease of Doing Business with streamlined processes and investor-friendly policies.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Investible Sectors */}
+      <section id="sectors" className="py-20 bg-gradient-to-br from-gray-50 to-blue-50">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <div className="inline-flex items-center space-x-2 bg-blue-100 rounded-full px-4 py-2 mb-4">
+              <Factory className="w-4 h-4 text-blue-600" />
+              <span className="text-blue-800 text-sm font-medium">Investment Opportunities</span>
+            </div>
+            <h2 className="text-4xl lg:text-5xl font-bold mb-4 bg-gradient-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent">
+              Explore Investible Sectors
+            </h2>
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+              Discover high-potential sectors with government support and attractive incentives
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-12">
+            {[
+              { icon: Factory, title: "Food Processing", desc: "Cold chains, mega food parks", color: "from-green-500 to-green-600" },
+              { icon: Shirt, title: "Textiles & Leather", desc: "Garment hubs, leather goods", color: "from-purple-500 to-purple-600" },
+              { icon: Sun, title: "Renewable Energy", desc: "Solar parks, biomass clusters", color: "from-yellow-500 to-orange-500" },
+              { icon: Monitor, title: "Information Technology", desc: "IT Parks, Digital Infrastructure", color: "from-blue-500 to-blue-600" },
+              { icon: GraduationCap, title: "Education & Skilling", desc: "EdTech, vocational hubs", color: "from-indigo-500 to-indigo-600" },
+              { icon: Camera, title: "Tourism & Heritage", desc: "Spiritual circuits, eco-tourism", color: "from-pink-500 to-pink-600" },
+              { icon: Truck, title: "Warehousing & Logistics", desc: "Multi-modal hubs, dry ports", color: "from-gray-500 to-gray-600" },
+              { icon: Building, title: "Manufacturing", desc: "Industrial parks, SEZs", color: "from-red-500 to-red-600" }
+            ].map((sector, index) => (
+              <div key={index} className="group">
+                <div className="backdrop-blur-xl bg-white/70 rounded-2xl border border-white/20 shadow-lg hover:shadow-2xl transition-all duration-500 hover:scale-105 p-6 h-full">
+                  <div className={`p-3 bg-gradient-to-r ${sector.color} rounded-xl mb-4 w-fit group-hover:scale-110 transition-transform duration-300`}>
+                    <sector.icon className="w-6 h-6 text-white" />
+                  </div>
+                  <h3 className="text-lg font-bold text-gray-800 mb-2">{sector.title}</h3>
+                  <p className="text-gray-600 text-sm leading-relaxed">{sector.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="text-center">
+            <Button className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+              View All Sectors
+              <ChevronRight className="w-4 h-4 ml-2" />
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Latest Updates */}
+      <section className="py-20">
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            {/* Investment Opportunity Card */}
+            <div className="backdrop-blur-xl bg-gradient-to-br from-blue-600/90 to-indigo-800/90 rounded-3xl border border-white/20 shadow-2xl p-8 text-white">
+              <div className="flex items-center space-x-3 mb-6">
+                <div className="p-2 bg-white/20 rounded-lg">
+                  <TrendingUp className="w-6 h-6" />
+                </div>
+                <h3 className="text-2xl font-bold">Investment Opportunity</h3>
+              </div>
+              
+              <div className="space-y-4 mb-8">
+                <div className="flex items-start space-x-3">
+                  <div className="w-2 h-2 bg-orange-400 rounded-full mt-2 flex-shrink-0"></div>
+                  <p className="text-blue-100">Strategic location with access to Nepal, Bangladesh and Eastern India</p>
+                </div>
+                <div className="flex items-start space-x-3">
+                  <div className="w-2 h-2 bg-orange-400 rounded-full mt-2 flex-shrink-0"></div>
+                  <p className="text-blue-100">Abundant resources and skilled workforce ready for deployment</p>
+                </div>
+                <div className="flex items-start space-x-3">
+                  <div className="w-2 h-2 bg-orange-400 rounded-full mt-2 flex-shrink-0"></div>
+                  <p className="text-blue-100">Government support with attractive incentives and policy framework</p>
+                </div>
+                <div className="flex items-start space-x-3">
+                  <div className="w-2 h-2 bg-orange-400 rounded-full mt-2 flex-shrink-0"></div>
+                  <p className="text-blue-100">Emerging sectors like IT, Food Processing, and Renewable Energy</p>
+                </div>
+              </div>
+              
+              <Button className="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+                Learn More
+                <ArrowRight className="w-4 h-4 ml-2" />
+              </Button>
+            </div>
+
+            {/* Latest Updates */}
+            <div>
+              <div className="flex items-center space-x-3 mb-8">
+                <div className="p-2 bg-blue-100 rounded-lg">
+                  <FileText className="w-6 h-6 text-blue-600" />
+                </div>
+                <h3 className="text-2xl font-bold text-gray-800">Latest Updates</h3>
+              </div>
+              
+              <div className="space-y-6">
+                {[
+                  {
+                    title: "₹5,000 Cr Agro-Industrial Corridor Launched",
+                    date: "28 July 2025",
+                    desc: "Major infrastructure development for agricultural processing and value addition",
+                    color: "border-l-blue-500"
+                  },
+                  {
+                    title: "Mega Textile Park Approved (PM MITRA) - Bhagalpur",
+                    date: "20 July 2025",
+                    desc: "Boosting textile manufacturing capabilities with world-class infrastructure",
+                    color: "border-l-green-500"
+                  },
+                  {
+                    title: "India-Nepal Trade Zone to be Operational by 2026",
+                    date: "14 July 2025",
+                    desc: "Enhanced cross-border trade opportunities and economic cooperation",
+                    color: "border-l-purple-500"
+                  },
+                  {
+                    title: "Bihar #1 in Ease-of-Doing-Business (Eastern Region)",
+                    date: "10 July 2025",
+                    desc: "Recognition for business-friendly policies and administrative reforms",
+                    color: "border-l-orange-500"
+                  }
+                ].map((update, index) => (
+                  <div key={index} className="group">
+                    <div className={`backdrop-blur-xl bg-white/70 rounded-2xl border-l-4 ${update.color} border-r border-t border-b border-white/20 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-102 p-6`}>
+                      <div className="flex justify-between items-start mb-3">
+                        <h4 className="font-bold text-gray-800 group-hover:text-blue-600 transition-colors duration-300">{update.title}</h4>
+                        <Badge variant="secondary" className="bg-gray-100 text-gray-600">{update.date}</Badge>
+                      </div>
+                      <p className="text-gray-600 text-sm mb-3 leading-relaxed">{update.desc}</p>
+                      <Link href="#" className="text-blue-600 text-sm hover:text-blue-800 transition-colors duration-300 flex items-center">
+                        Know More 
+                        <ArrowRight className="w-3 h-3 ml-1" />
+                      </Link>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Our Services */}
+      <section id="services" className="py-20 bg-gradient-to-br from-gray-50 to-blue-50">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <div className="inline-flex items-center space-x-2 bg-blue-100 rounded-full px-4 py-2 mb-4">
+              <Briefcase className="w-4 h-4 text-blue-600" />
+              <span className="text-blue-800 text-sm font-medium">Our Services</span>
+            </div>
+            <h2 className="text-4xl lg:text-5xl font-bold mb-4 bg-gradient-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent">
+              Comprehensive Investment Support
+            </h2>
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+              End-to-end services to ensure your investment journey is smooth and successful
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {[
+              {
+                icon: Search,
+                title: "Investor Targeting",
+                desc: "Global investor engagement based on Bihar's sectoral strength. Tailored opportunities for startups, MSMEs, and global corporations.",
+                color: "from-blue-500 to-blue-600"
+              },
+              {
+                icon: Megaphone,
+                title: "Investment Promotion",
+                desc: "Showcasing Bihar at national & international summits. State-led delegations, investor meets, and trade roadshows.",
+                color: "from-green-500 to-green-600"
+              },
+              {
+                icon: FileText,
+                title: "Policy Intelligence",
+                desc: "Access to detailed State & Central policy guides. Sectoral reports, plug-and-play business models with funding visibility.",
+                color: "from-purple-500 to-purple-600"
+              },
+              {
+                icon: Building,
+                title: "Investor Facilitation",
+                desc: "End-to-end support for Land Identification, Regulatory Clearances, Government Incentives, and Strategic location analysis.",
+                color: "from-orange-500 to-orange-600"
+              },
+              {
+                icon: HandHeart,
+                title: "Post-Investment Support",
+                desc: "Operational assistance, reinvestment & expansion support, escalation handling and Government coordination.",
+                color: "from-red-500 to-red-600"
+              },
+              {
+                icon: Briefcase,
+                title: "Corporate & Tax Advisory",
+                desc: "Corporate Services, Forensic Audit Services, Income Tax & GST Services in partnership with domain experts.",
+                color: "from-indigo-500 to-indigo-600"
+              }
+            ].map((service, index) => (
+              <div key={index} className="group">
+                <div className="backdrop-blur-xl bg-white/70 rounded-3xl border border-white/20 shadow-lg hover:shadow-2xl transition-all duration-500 hover:scale-105 p-8 h-full text-center">
+                  <div className={`p-4 bg-gradient-to-r ${service.color} rounded-2xl w-fit mx-auto mb-6 group-hover:scale-110 transition-transform duration-300`}>
+                    <service.icon className="w-8 h-8 text-white" />
+                  </div>
+                  <h3 className="text-xl font-bold text-gray-800 mb-4">{service.title}</h3>
+                  <p className="text-gray-600 leading-relaxed">{service.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Knowledge Resources */}
+      <section id="resources" className="py-20">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <div className="inline-flex items-center space-x-2 bg-blue-100 rounded-full px-4 py-2 mb-4">
+              <Download className="w-4 h-4 text-blue-600" />
+              <span className="text-blue-800 text-sm font-medium">Resources</span>
+            </div>
+            <h2 className="text-4xl lg:text-5xl font-bold mb-4 bg-gradient-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent">
+              Knowledge Resources
+            </h2>
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+              Access comprehensive guides, policies, and reports to make informed investment decisions
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[
+              "Bihar Investment Promotion Policy 2024",
+              "State Export Promotion Policy",
+              "Budget Highlights 2025-26",
+              "Bihar Industrial Infrastructure Map",
+              "Ease of Doing Business Reforms Tracker"
+            ].map((resource, index) => (
+              <div key={index} className="group">
+                <div className="backdrop-blur-xl bg-white/70 rounded-2xl border border-white/20 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 p-6">
+                  <div className="flex items-center space-x-3 mb-4">
+                    <div className="p-2 bg-gradient-to-r from-blue-500 to-blue-600 rounded-lg group-hover:scale-110 transition-transform duration-300">
+                      <Download className="w-5 h-5 text-white" />
+                    </div>
+                    <h3 className="font-bold text-gray-800 flex-1">{resource}</h3>
+                  </div>
+                  <Button variant="outline" size="sm" className="w-full border-blue-200 text-blue-600 hover:bg-blue-50 transition-all duration-300">
+                    Download PDF
+                    <Download className="w-4 h-4 ml-2" />
+                  </Button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Ready to Invest CTA */}
+      <section className="py-20 relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-900 via-blue-800 to-indigo-900">
+          <div className="absolute inset-0 bg-[url('/placeholder-u8gln.png')] bg-cover bg-center opacity-20"></div>
+        </div>
+        
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="backdrop-blur-xl bg-white/10 rounded-3xl border border-white/20 shadow-2xl p-12 text-center max-w-4xl mx-auto">
+            <div className="inline-flex items-center space-x-2 bg-orange-500/20 backdrop-blur-sm rounded-full px-4 py-2 mb-6 border border-orange-300/30">
+              <Star className="w-4 h-4 text-orange-400" />
+              <span className="text-orange-100 text-sm font-medium">Ready to Start?</span>
+            </div>
+            
+            <h2 className="text-4xl lg:text-5xl font-bold mb-6 text-white">
+              Ready to Invest in Bihar?
+            </h2>
+            <p className="text-xl mb-8 text-blue-100 max-w-2xl mx-auto leading-relaxed">
+              Discover live projects, explore incentives, and meet our investment experts.
+              <br />
+              <span className="text-lg">Your success story begins here.</span>
+            </p>
+            
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Link href="https://calendly.com/abhiluies/book-an-appointment-invest-bihar-support-desk" target="_blank" rel="noopener noreferrer">
+                <Button size="lg" className="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white shadow-2xl hover:shadow-orange-500/25 transition-all duration-300 hover:scale-105 text-lg px-8 py-4">
+                  <Calendar className="w-5 h-5 mr-2" />
+                  BOOK AN APPOINTMENT
+                  <ArrowRight className="w-5 h-5 ml-2" />
+                </Button>
+              </Link>
+              <Button size="lg" variant="outline" className="border-2 border-white/30 hover:bg-white/10 backdrop-blur-sm transition-all duration-300 hover:scale-105 text-lg px-8 py-4 text-black">
+                KNOW MORE
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer id="contact" className="bg-gray-900 text-white py-16">
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+            <div className="md:col-span-2">
+              <h3 className="text-3xl font-bold mb-4 bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent">
+                INVEST in BIHAR
+              </h3>
+              <p className="text-gray-300 mb-6 leading-relaxed">
+                Department of Industries, Government of Bihar
+                <br />
+                Empowering investments, driving growth, creating opportunities for a prosperous Bihar.
+              </p>
+              <div className="space-y-3">
+                <div className="flex items-center space-x-3">
+                  <div className="p-2 bg-blue-600 rounded-lg">
+                    <Phone className="w-4 h-4" />
+                  </div>
+                  <span className="text-gray-300">Contact Us</span>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <div className="p-2 bg-blue-600 rounded-lg">
+                    <Mail className="w-4 h-4" />
+                  </div>
+                  <span className="text-gray-300">invest@bihar.gov.in</span>
+                </div>
+              </div>
+            </div>
+            
+            <div>
+              <h4 className="text-lg font-semibold mb-6">Quick Links</h4>
+              <div className="space-y-3">
+                {["Terms", "Privacy", "Sitemap", "Policies", "Resources"].map((link) => (
+                  <Link key={link} href="#" className="block text-gray-300 hover:text-white transition-colors duration-300 hover:translate-x-1">
+                    {link}
+                  </Link>
+                ))}
+              </div>
+            </div>
+            
+            <div>
+              <h4 className="text-lg font-semibold mb-6">Get Started</h4>
+              <Link href="https://calendly.com/abhiluies/book-an-appointment-invest-bihar-support-desk" target="_blank" rel="noopener noreferrer">
+                <Button className="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 w-full mb-4 transition-all duration-300 hover:scale-105">
+                  <Calendar className="w-4 h-4 mr-2" />
+                  BOOK APPOINTMENT
+                </Button>
+              </Link>
+              <p className="text-gray-400 text-sm">
+                Ready to explore opportunities? Schedule a consultation with our experts.
+              </p>
+            </div>
+          </div>
+          
+          <div className="border-t border-gray-700 pt-8 text-center">
+            <p className="text-gray-400">
+              © 2025 Invest In  Bihar . All Rights Reserved.
+            </p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  )
+}
