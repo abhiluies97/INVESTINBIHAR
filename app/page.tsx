@@ -3,7 +3,7 @@
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Calendar, TrendingUp, DollarSign, MapPin, Users, Globe, Search, Megaphone, FileText, Building, HandHeart, Briefcase, Download, Phone, Mail, ExternalLink, ChevronRight, Factory, Shirt, Sun, Monitor, GraduationCap, Camera, Truck, ArrowRight, Star, Award, Target } from 'lucide-react'
+import { Calendar, TrendingUp, DollarSign, MapPin, Users, Globe, Search, Megaphone, FileText, Building, HandHeart, Briefcase, Download, Phone, Mail, ExternalLink, ChevronRight, Factory, Shirt, Sun, Monitor, GraduationCap, Camera, Truck, ArrowRight, Star, Award, Target, GlobeIcon } from 'lucide-react'
 import Link from "next/link"
 import { useEffect, useState } from "react"
 
@@ -35,6 +35,7 @@ function AnimatedCounter({ end, duration = 2000, suffix = "" }: { end: number, d
 
 export default function InvestBiharLanding() {
   const [isVisible, setIsVisible] = useState(false)
+  const [showAllServices, setShowAllServices] = useState(false)
 
   useEffect(() => {
     setIsVisible(true)
@@ -48,7 +49,7 @@ export default function InvestBiharLanding() {
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-4 lg:space-x-8">
               <div className="text-lg sm:text-xl lg:text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
-                INVEST in BIHAR
+                INVESTIN BIHAR
               </div>
               <nav className="hidden lg:flex space-x-4 xl:space-x-6">
                 <Link href="#" className="text-sm xl:text-base text-gray-700 hover:text-blue-600 transition-all duration-300 hover:scale-105">Home</Link>
@@ -74,7 +75,7 @@ export default function InvestBiharLanding() {
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16 sm:pt-20">
         {/* Background with animated gradient */}
         <div className="absolute inset-0 bg-gradient-to-br from-blue-900 via-blue-800 to-indigo-900">
-          <div className="absolute inset-0 bg-[url('/modern-city-sunset.png')] bg-cover bg-center opacity-20"></div>
+          <div className="absolute inset-0 bg-[url('/cityscape-twilight.png')] bg-cover bg-center opacity-70"></div>
           <div className="absolute inset-0 bg-gradient-to-t from-blue-900/80 to-transparent"></div>
         </div>
 
@@ -87,7 +88,7 @@ export default function InvestBiharLanding() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className={`max-w-6xl mx-auto text-center transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
             {/* Glassmorphism card for hero content */}
-            <div className="backdrop-blur-xl bg-white/10 rounded-2xl sm:rounded-3xl border border-white/20 shadow-2xl p-4 sm:p-6 lg:p-8 xl:p-12 mb-6 sm:mb-8">
+            <div className="backdrop-blur-sm  bg-white/5 rounded-2xl sm:rounded-3xl border border-white/20 shadow-2xl p-4 sm:p-6 lg:p-8 xl:p-12 mb-6 sm:mb-8">
               <div className="inline-flex items-center space-x-2 bg-orange-500/20 backdrop-blur-sm rounded-full px-3 py-1.5 sm:px-4 sm:py-2 mb-4 sm:mb-6 border border-orange-300/30">
                 <Star className="w-3 h-3 sm:w-4 sm:h-4 text-orange-400" />
                 <span className="text-orange-100 text-xs sm:text-sm font-medium">India's Fastest Growing State</span>
@@ -96,7 +97,7 @@ export default function InvestBiharLanding() {
               <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-bold mb-4 sm:mb-6 text-white leading-tight">
                 BIHAR: A LAND OF
                 <br />
-                <span className="bg-gradient-to-r from-orange-400 via-yellow-400 to-orange-500 bg-clip-text text-transparent animate-pulse">
+                <span className="bg-gradient-to-r from-orange-400 via-yellow-400 to-orange-500 bg-clip-text text-transparent  ">
                   EMERGING OPPORTUNITIES
                 </span>
               </h1>
@@ -424,22 +425,23 @@ export default function InvestBiharLanding() {
       </section>
 
       {/* Our Services */}
-      <section id="services" className="py-20 bg-gradient-to-br from-gray-50 to-blue-50">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <div className="inline-flex items-center space-x-2 bg-blue-100 rounded-full px-4 py-2 mb-4">
-              <Briefcase className="w-4 h-4 text-blue-600" />
-              <span className="text-blue-800 text-sm font-medium">Our Services</span>
+      <section id="services" className="py-12 sm:py-16 lg:py-20 bg-gradient-to-br from-gray-50 to-blue-50">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-8 sm:mb-12 lg:mb-16">
+            <div className="inline-flex items-center space-x-2 bg-blue-100 rounded-full px-3 sm:px-4 py-1.5 sm:py-2 mb-3 sm:mb-4">
+              <Briefcase className="w-3 h-3 sm:w-4 sm:h-4 text-blue-600" />
+              <span className="text-blue-800 text-xs sm:text-sm font-medium">Our Services</span>
             </div>
-            <h2 className="text-4xl lg:text-5xl font-bold mb-4 bg-gradient-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold mb-3 sm:mb-4 bg-gradient-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent">
               Comprehensive Investment Support
             </h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            <p className="text-base sm:text-lg lg:text-xl text-gray-600 max-w-2xl mx-auto px-4">
               End-to-end services to ensure your investment journey is smooth and successful
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {/* Core Services - Always Visible */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 mb-8 sm:mb-12">
             {[
               {
                 icon: Search,
@@ -479,15 +481,489 @@ export default function InvestBiharLanding() {
               }
             ].map((service, index) => (
               <div key={index} className="group">
-                <div className="backdrop-blur-xl bg-white/70 rounded-3xl border border-white/20 shadow-lg hover:shadow-2xl transition-all duration-500 hover:scale-105 p-8 h-full text-center">
-                  <div className={`p-4 bg-gradient-to-r ${service.color} rounded-2xl w-fit mx-auto mb-6 group-hover:scale-110 transition-transform duration-300`}>
-                    <service.icon className="w-8 h-8 text-white" />
+                <div className="backdrop-blur-xl bg-white/70 rounded-2xl sm:rounded-3xl border border-white/20 shadow-lg hover:shadow-2xl transition-all duration-500 hover:scale-105 p-4 sm:p-6 lg:p-8 h-full text-center">
+                  <div className={`p-3 sm:p-4 bg-gradient-to-r ${service.color} rounded-xl sm:rounded-2xl w-fit mx-auto mb-4 sm:mb-6 group-hover:scale-110 transition-transform duration-300`}>
+                    <service.icon className="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8 text-white" />
                   </div>
-                  <h3 className="text-xl font-bold text-gray-800 mb-4">{service.title}</h3>
-                  <p className="text-gray-600 leading-relaxed">{service.desc}</p>
+                  <h3 className="text-lg sm:text-xl font-bold text-gray-800 mb-3 sm:mb-4">{service.title}</h3>
+                  <p className="text-sm sm:text-base text-gray-600 leading-relaxed">{service.desc}</p>
                 </div>
               </div>
             ))}
+          </div>
+
+          {/* View More Button */}
+          <div className="text-center mb-8 sm:mb-12">
+            <Button 
+              onClick={() => setShowAllServices(!showAllServices)}
+              className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 px-6 sm:px-8 py-3 sm:py-4"
+            >
+              {showAllServices ? 'View Less Services' : 'View More Services'}
+              <ChevronRight className={`w-4 h-4 ml-2 transition-transform duration-300 ${showAllServices ? 'rotate-90' : ''}`} />
+            </Button>
+          </div>
+
+          {/* Expanded Services - Conditionally Visible */}
+          <div className={`transition-all duration-500 overflow-hidden ${showAllServices ? 'max-h-none opacity-100' : 'max-h-0 opacity-0'}`}>
+            {showAllServices && (
+              <div className="space-y-8 sm:space-y-12">
+                
+                {/* Corporate Services */}
+                <div className="backdrop-blur-xl bg-white/60 rounded-2xl sm:rounded-3xl border border-white/20 shadow-xl p-4 sm:p-6 lg:p-8">
+                  <div className="flex items-center space-x-3 mb-4 sm:mb-6">
+                    <div className="p-2 sm:p-3 bg-gradient-to-r from-blue-500 to-blue-600 rounded-xl">
+                      <Building className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
+                    </div>
+                    <h3 className="text-xl sm:text-2xl font-bold text-gray-800">Corporate Services</h3>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+                    {[
+                      "Company Incorporation (Pvt Ltd, LLP, OPC, Section 8, etc.)",
+                      "Secretarial Compliances (MCA ROC filings, DIR-3 KYC, etc.)",
+                      "Annual Return Filing (MGT-7, AOC-4)",
+                      "Shareholder & Board Meeting Assistance",
+                      "Corporate Restructuring Support"
+                    ].map((service, index) => (
+                      <div key={index} className="flex items-start space-x-2">
+                        <div className="w-1.5 h-1.5 bg-blue-500 rounded-full mt-2 flex-shrink-0"></div>
+                        <span className="text-sm sm:text-base text-gray-700">{service}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Income Tax Services */}
+                <div className="backdrop-blur-xl bg-white/60 rounded-2xl sm:rounded-3xl border border-white/20 shadow-xl p-4 sm:p-6 lg:p-8">
+                  <div className="flex items-center space-x-3 mb-4 sm:mb-6">
+                    <div className="p-2 sm:p-3 bg-gradient-to-r from-green-500 to-green-600 rounded-xl">
+                      <DollarSign className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
+                    </div>
+                    <h3 className="text-xl sm:text-2xl font-bold text-gray-800">Income Tax Related Services</h3>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+                    {[
+                      "Business & Individual Tax Filing",
+                      "Advance Tax & TDS Compliance",
+                      "Capital Gain Tax Planning (including NRI)",
+                      "Tax Planning & Savings Advisory",
+                      "Tax Audit u/s 44AB",
+                      "Representation before Income Tax Authorities",
+                      "International Taxation & DTAA Advisory"
+                    ].map((service, index) => (
+                      <div key={index} className="flex items-start space-x-2">
+                        <div className="w-1.5 h-1.5 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                        <span className="text-sm sm:text-base text-gray-700">{service}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* GST Services */}
+                <div className="backdrop-blur-xl bg-white/60 rounded-2xl sm:rounded-3xl border border-white/20 shadow-xl p-4 sm:p-6 lg:p-8">
+                  <div className="flex items-center space-x-3 mb-4 sm:mb-6">
+                    <div className="p-2 sm:p-3 bg-gradient-to-r from-purple-500 to-purple-600 rounded-xl">
+                      <FileText className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
+                    </div>
+                    <h3 className="text-xl sm:text-2xl font-bold text-gray-800">GST Related Services</h3>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+                    {[
+                      "GST Registration & Amendment",
+                      "Monthly/Quarterly Return Filing (GSTR-1, 3B, etc.)",
+                      "GST Audit (GSTR-9C)",
+                      "LUT/Bond for Exporters",
+                      "Input Tax Credit Reconciliation & Advisory",
+                      "GST Refunds (Export/ITC)",
+                      "GST Assessment & Appeal Support"
+                    ].map((service, index) => (
+                      <div key={index} className="flex items-start space-x-2">
+                        <div className="w-1.5 h-1.5 bg-purple-500 rounded-full mt-2 flex-shrink-0"></div>
+                        <span className="text-sm sm:text-base text-gray-700">{service}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Audit Services */}
+                <div className="backdrop-blur-xl bg-white/60 rounded-2xl sm:rounded-3xl border border-white/20 shadow-xl p-4 sm:p-6 lg:p-8">
+                  <div className="flex items-center space-x-3 mb-4 sm:mb-6">
+                    <div className="p-2 sm:p-3 bg-gradient-to-r from-orange-500 to-orange-600 rounded-xl">
+                      <Search className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
+                    </div>
+                    <h3 className="text-xl sm:text-2xl font-bold text-gray-800">Audit Services</h3>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+                    {[
+                      "Statutory Audit",
+                      "Internal Audit",
+                      "Tax Audit",
+                      "Forensic Audit",
+                      "Stock & Inventory Audit",
+                      "NGO Audit & Trust Audit",
+                      "System & Process Audit"
+                    ].map((service, index) => (
+                      <div key={index} className="flex items-start space-x-2">
+                        <div className="w-1.5 h-1.5 bg-orange-500 rounded-full mt-2 flex-shrink-0"></div>
+                        <span className="text-sm sm:text-base text-gray-700">{service}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Other Advisory Services */}
+                <div className="backdrop-blur-xl bg-white/60 rounded-2xl sm:rounded-3xl border border-white/20 shadow-xl p-4 sm:p-6 lg:p-8">
+                  <div className="flex items-center space-x-3 mb-4 sm:mb-6">
+                    <div className="p-2 sm:p-3 bg-gradient-to-r from-red-500 to-red-600 rounded-xl">
+                      <Briefcase className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
+                    </div>
+                    <h3 className="text-xl sm:text-2xl font-bold text-gray-800">Other Advisory Services</h3>
+                  </div>
+                  
+                  <div className="space-y-6">
+                    {/* Due Diligence */}
+                    <div>
+                      <h4 className="text-lg font-semibold text-gray-800 mb-3">Due Diligence</h4>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                        {[
+                          "Financial, Legal, and Tax DD",
+                          "Vendor Due Diligence",
+                          "Start-up Exit Due Diligence"
+                        ].map((service, index) => (
+                          <div key={index} className="flex items-start space-x-2">
+                            <div className="w-1.5 h-1.5 bg-red-500 rounded-full mt-2 flex-shrink-0"></div>
+                            <span className="text-sm sm:text-base text-gray-700">{service}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Merger & Acquisition */}
+                    <div>
+                      <h4 className="text-lg font-semibold text-gray-800 mb-3">Merger & Acquisition</h4>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                        {[
+                          "Deal Structuring",
+                          "Cross-Border M&A Support",
+                          "Business Combination Advisory"
+                        ].map((service, index) => (
+                          <div key={index} className="flex items-start space-x-2">
+                            <div className="w-1.5 h-1.5 bg-red-500 rounded-full mt-2 flex-shrink-0"></div>
+                            <span className="text-sm sm:text-base text-gray-700">{service}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Valuation */}
+                    <div>
+                      <h4 className="text-lg font-semibold text-gray-800 mb-3">Valuation</h4>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                        {[
+                          "Business Valuation (DCF, NAV, Comparable)",
+                          "Start-up Valuation",
+                          "Valuation under Companies Act & FEMA"
+                        ].map((service, index) => (
+                          <div key={index} className="flex items-start space-x-2">
+                            <div className="w-1.5 h-1.5 bg-red-500 rounded-full mt-2 flex-shrink-0"></div>
+                            <span className="text-sm sm:text-base text-gray-700">{service}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Other */}
+                    <div>
+                      <h4 className="text-lg font-semibold text-gray-800 mb-3">Other</h4>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                        {[
+                          "FEMA/RBI Compliance (FDI, ODI, ECB)",
+                          "Transfer Pricing Documentation",
+                          "Representation in NCLT/NCLAT Cases"
+                        ].map((service, index) => (
+                          <div key={index} className="flex items-start space-x-2">
+                            <div className="w-1.5 h-1.5 bg-red-500 rounded-full mt-2 flex-shrink-0"></div>
+                            <span className="text-sm sm:text-base text-gray-700">{service}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* DPR & Financial Feasibility Support */}
+                <div className="backdrop-blur-xl bg-white/60 rounded-2xl sm:rounded-3xl border border-white/20 shadow-xl p-4 sm:p-6 lg:p-8">
+                  <div className="flex items-center space-x-3 mb-4 sm:mb-6">
+                    <div className="p-2 sm:p-3 bg-gradient-to-r from-indigo-500 to-indigo-600 rounded-xl">
+                      <FileText className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
+                    </div>
+                    <h3 className="text-xl sm:text-2xl font-bold text-gray-800">DPR & Financial Feasibility Support</h3>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+                    {[
+                      "Business Plan Drafting",
+                      "Detailed Project Report (DPR) Preparation",
+                      "Viability/Feasibility Studies",
+                      "Break-even & ROI Analysis",
+                      "Investor Pitch Decks"
+                    ].map((service, index) => (
+                      <div key={index} className="flex items-start space-x-2">
+                        <div className="w-1.5 h-1.5 bg-indigo-500 rounded-full mt-2 flex-shrink-0"></div>
+                        <span className="text-sm sm:text-base text-gray-700">{service}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Compliance & Regulatory Management */}
+                <div className="backdrop-blur-xl bg-white/60 rounded-2xl sm:rounded-3xl border border-white/20 shadow-xl p-4 sm:p-6 lg:p-8">
+                  <div className="flex items-center space-x-3 mb-4 sm:mb-6">
+                    <div className="p-2 sm:p-3 bg-gradient-to-r from-pink-500 to-pink-600 rounded-xl">
+                      <Building className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
+                    </div>
+                    <h3 className="text-xl sm:text-2xl font-bold text-gray-800">Compliance & Regulatory Management</h3>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+                    {[
+                      "Regulatory Filing Calendar (Auto-Reminder Tool)",
+                      "Industry-Specific Licenses (FSSAI, ISO, IEC)",
+                      "Legal Compliances Tracker (Labor Laws, PF/ESI)",
+                      "SEBI, RBI, FEMA Guidance",
+                      "NCLT/NCLAT Filing Support"
+                    ].map((service, index) => (
+                      <div key={index} className="flex items-start space-x-2">
+                        <div className="w-1.5 h-1.5 bg-pink-500 rounded-full mt-2 flex-shrink-0"></div>
+                        <span className="text-sm sm:text-base text-gray-700">{service}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Startup & MSME Support Cell */}
+                <div className="backdrop-blur-xl bg-white/60 rounded-2xl sm:rounded-3xl border border-white/20 shadow-xl p-4 sm:p-6 lg:p-8">
+                  <div className="flex items-center space-x-3 mb-4 sm:mb-6">
+                    <div className="p-2 sm:p-3 bg-gradient-to-r from-teal-500 to-teal-600 rounded-xl">
+                      <TrendingUp className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
+                    </div>
+                    <h3 className="text-xl sm:text-2xl font-bold text-gray-800">Startup & MSME Support Cell</h3>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+                    {[
+                      "DPIIT Recognition & Benefits",
+                      "MSME Registration",
+                      "Subsidy Advisory & Certification",
+                      "ESOP Structuring",
+                      "Angel/Seed Fund Connect",
+                      "Udyam & Udyog Aadhar Support"
+                    ].map((service, index) => (
+                      <div key={index} className="flex items-start space-x-2">
+                        <div className="w-1.5 h-1.5 bg-teal-500 rounded-full mt-2 flex-shrink-0"></div>
+                        <span className="text-sm sm:text-base text-gray-700">{service}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Green Investment & ESG Compliance Advisory */}
+                <div className="backdrop-blur-xl bg-white/60 rounded-2xl sm:rounded-3xl border border-white/20 shadow-xl p-4 sm:p-6 lg:p-8">
+                  <div className="flex items-center space-x-3 mb-4 sm:mb-6">
+                    <div className="p-2 sm:p-3 bg-gradient-to-r from-emerald-500 to-emerald-600 rounded-xl">
+                      <GlobeIcon className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
+                    </div>
+                    <h3 className="text-xl sm:text-2xl font-bold text-gray-800">Green Investment & ESG Compliance Advisory</h3>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+                    {[
+                      "ESG Audit & Reporting",
+                      "Green Project Advisory (Solar, Biogas, EVs)",
+                      "Carbon Credit Advisory",
+                      "BRSR Reporting (for listed entities)",
+                      "CSR Strategy & Compliance"
+                    ].map((service, index) => (
+                      <div key={index} className="flex items-start space-x-2">
+                        <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full mt-2 flex-shrink-0"></div>
+                        <span className="text-sm sm:text-base text-gray-700">{service}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Investor Digital Toolkit */}
+                <div className="backdrop-blur-xl bg-white/60 rounded-2xl sm:rounded-3xl border border-white/20 shadow-xl p-4 sm:p-6 lg:p-8">
+                  <div className="flex items-center space-x-3 mb-4 sm:mb-6">
+                    <div className="p-2 sm:p-3 bg-gradient-to-r from-cyan-500 to-cyan-600 rounded-xl">
+                      <Monitor className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
+                    </div>
+                    <h3 className="text-xl sm:text-2xl font-bold text-gray-800">Investor Digital Toolkit</h3>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+                    {[
+                      "Custom Dashboard to Track Services",
+                      "Approval & Incentive Tracker",
+                      "Tax & Compliance Calculators",
+                      "Investment Readiness Checker",
+                      "E-document Locker"
+                    ].map((service, index) => (
+                      <div key={index} className="flex items-start space-x-2">
+                        <div className="w-1.5 h-1.5 bg-cyan-500 rounded-full mt-2 flex-shrink-0"></div>
+                        <span className="text-sm sm:text-base text-gray-700">{service}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Skill Mapping & Talent Pool Access */}
+                <div className="backdrop-blur-xl bg-white/60 rounded-2xl sm:rounded-3xl border border-white/20 shadow-xl p-4 sm:p-6 lg:p-8">
+                  <div className="flex items-center space-x-3 mb-4 sm:mb-6">
+                    <div className="p-2 sm:p-3 bg-gradient-to-r from-amber-500 to-amber-600 rounded-xl">
+                      <Users className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
+                    </div>
+                    <h3 className="text-xl sm:text-2xl font-bold text-gray-800">Skill Mapping & Talent Pool Access</h3>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+                    {[
+                      "District-Wise Skilled Labour Reports",
+                      "Partnership with Skill Centres",
+                      "Access to Apprenticeship Network",
+                      "Support for Manpower Planning",
+                      "Talent-Industry Bridge Programs"
+                    ].map((service, index) => (
+                      <div key={index} className="flex items-start space-x-2">
+                        <div className="w-1.5 h-1.5 bg-amber-500 rounded-full mt-2 flex-shrink-0"></div>
+                        <span className="text-sm sm:text-base text-gray-700">{service}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Other / Customised Support */}
+                <div className="backdrop-blur-xl bg-white/60 rounded-2xl sm:rounded-3xl border border-white/20 shadow-xl p-4 sm:p-6 lg:p-8">
+                  <div className="flex items-center space-x-3 mb-4 sm:mb-6">
+                    <div className="p-2 sm:p-3 bg-gradient-to-r from-slate-500 to-slate-600 rounded-xl">
+                      <HandHeart className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
+                    </div>
+                    <h3 className="text-xl sm:text-2xl font-bold text-gray-800">Other / Customised Support</h3>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+                    {[
+                      "Industry-Specific Incentive Mapping",
+                      "Investment Facilitation Desk",
+                      "Local Partner Identification",
+                      "Land Bank Advisory",
+                      "Language & Documentation Support (for Intl. clients)"
+                    ].map((service, index) => (
+                      <div key={index} className="flex items-start space-x-2">
+                        <div className="w-1.5 h-1.5 bg-slate-500 rounded-full mt-2 flex-shrink-0"></div>
+                        <span className="text-sm sm:text-base text-gray-700">{service}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Additional Sections for National & International Clients */}
+                <div className="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 text-white">
+                  <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold mb-6 sm:mb-8 text-center">
+                    🌍 Additional Sections for National & International Clients
+                  </h2>
+                  
+                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
+                    {/* International Investor Desk */}
+                    <div className="backdrop-blur-sm bg-white/10 rounded-xl p-4 sm:p-6">
+                      <h3 className="text-lg sm:text-xl font-bold mb-4 flex items-center">
+                        <GlobeIcon className="w-5 h-5 mr-2" />
+                        International Investor Desk
+                      </h3>
+                      <div className="space-y-2">
+                        {[
+                          "NRI/Foreign Entity Setup in India",
+                          "FDI Route Advisory (Automatic/Government)",
+                          "Repatriation Guidance",
+                          "Assistance in Consulate / Embassy liaison",
+                          "Joint Venture / Franchise Setup"
+                        ].map((service, index) => (
+                          <div key={index} className="flex items-start space-x-2">
+                            <div className="w-1.5 h-1.5 bg-orange-300 rounded-full mt-2 flex-shrink-0"></div>
+                            <span className="text-sm text-blue-100">{service}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Incentive Discovery Tool */}
+                    <div className="backdrop-blur-sm bg-white/10 rounded-xl p-4 sm:p-6">
+                      <h3 className="text-lg sm:text-xl font-bold mb-4 flex items-center">
+                        <DollarSign className="w-5 h-5 mr-2" />
+                        Incentive Discovery Tool
+                      </h3>
+                      <div className="space-y-2">
+                        {[
+                          "Central + State Level Subsidies & Incentives",
+                          "Auto Eligibility Checker",
+                          "Export Promotion & SEZ Benefits",
+                          "Plug & Play Scheme Matching Engine"
+                        ].map((service, index) => (
+                          <div key={index} className="flex items-start space-x-2">
+                            <div className="w-1.5 h-1.5 bg-orange-300 rounded-full mt-2 flex-shrink-0"></div>
+                            <span className="text-sm text-blue-100">{service}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Government Liaison & Single Window Services */}
+                    <div className="backdrop-blur-sm bg-white/10 rounded-xl p-4 sm:p-6">
+                      <h3 className="text-lg sm:text-xl font-bold mb-4 flex items-center">
+                        <Building className="w-5 h-5 mr-2" />
+                        Government Liaison & Single Window Services
+                      </h3>
+                      <div className="space-y-2">
+                        {[
+                          "State Industrial Promotion Assistance",
+                          "Pre-approval Consultation",
+                          "Single-Window Clearance Support",
+                          "Customised Investor Facilitation Cell"
+                        ].map((service, index) => (
+                          <div key={index} className="flex items-start space-x-2">
+                            <div className="w-1.5 h-1.5 bg-orange-300 rounded-full mt-2 flex-shrink-0"></div>
+                            <span className="text-sm text-blue-100">{service}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Multilingual & Localisation Support */}
+                  <div className="mt-6 sm:mt-8 backdrop-blur-sm bg-white/10 rounded-xl p-4 sm:p-6">
+                    <h3 className="text-lg sm:text-xl font-bold mb-4 flex items-center">
+                      <GlobeIcon className="w-5 h-5 mr-2" />
+                      🌐 Multilingual & Localisation Support
+                    </h3>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                      {[
+                        "Documentation in investor's language (English, Hindi, French, etc.)",
+                        "Dedicated local support team",
+                        "Real-time interpretation for meetings"
+                      ].map((service, index) => (
+                        <div key={index} className="flex items-start space-x-2">
+                          <div className="w-1.5 h-1.5 bg-orange-300 rounded-full mt-2 flex-shrink-0"></div>
+                          <span className="text-sm text-blue-100">{service}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Call to Action */}
+                <div className="text-center mt-8 sm:mt-12">
+                  <Link href="https://calendly.com/abhiluies/book-an-appointment-invest-bihar-support-desk" target="_blank" rel="noopener noreferrer">
+                    <Button size="lg" className="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white shadow-2xl hover:shadow-orange-500/25 transition-all duration-300 hover:scale-105 text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-4">
+                      <Calendar className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
+                      BOOK CONSULTATION FOR DETAILED SERVICES
+                      <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 ml-2" />
+                    </Button>
+                  </Link>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -579,7 +1055,7 @@ export default function InvestBiharLanding() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 mb-8 sm:mb-12">
             <div className="sm:col-span-2 lg:col-span-2">
               <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold mb-3 sm:mb-4 bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent">
-                INVEST in BIHAR
+                INVESTIN BIHAR
               </h3>
               <p className="text-gray-300 mb-4 sm:mb-6 leading-relaxed text-sm sm:text-base">
                 Department of Industries, Government of Bihar
