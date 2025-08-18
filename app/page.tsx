@@ -1,14 +1,45 @@
-'use client'
+"use client"
 
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Calendar, TrendingUp, DollarSign, MapPin, Users, Globe, Search, Megaphone, FileText, Building, HandHeart, Briefcase, Download, Phone, Mail, ExternalLink, ChevronRight, Factory, Shirt, Sun, Monitor, GraduationCap, Camera, Truck, ArrowRight, Star, Award, Target, GlobeIcon } from 'lucide-react'
+import {
+  Calendar,
+  TrendingUp,
+  DollarSign,
+  MapPin,
+  Users,
+  Globe,
+  Search,
+  Megaphone,
+  FileText,
+  Building,
+  HandHeart,
+  Briefcase,
+  Download,
+  Phone,
+  Mail,
+  ChevronRight,
+  Factory,
+  Shirt,
+  Sun,
+  Monitor,
+  GraduationCap,
+  Camera,
+  Truck,
+  ArrowRight,
+  Star,
+  Award,
+  Target,
+  GlobeIcon,
+  Instagram,
+  Facebook,
+  Linkedin,
+} from "lucide-react"
 import Link from "next/link"
 import { useEffect, useState } from "react"
 
 // Counter Animation Component
-function AnimatedCounter({ end, duration = 2000, suffix = "" }: { end: number, duration?: number, suffix?: string }) {
+function AnimatedCounter({ end, duration = 2000, suffix = "" }: { end: number; duration?: number; suffix?: string }) {
   const [count, setCount] = useState(0)
 
   useEffect(() => {
@@ -18,9 +49,9 @@ function AnimatedCounter({ end, duration = 2000, suffix = "" }: { end: number, d
     const animate = (currentTime: number) => {
       if (!startTime) startTime = currentTime
       const progress = Math.min((currentTime - startTime) / duration, 1)
-      
+
       setCount(Math.floor(progress * end))
-      
+
       if (progress < 1) {
         animationFrame = requestAnimationFrame(animate)
       }
@@ -30,7 +61,12 @@ function AnimatedCounter({ end, duration = 2000, suffix = "" }: { end: number, d
     return () => cancelAnimationFrame(animationFrame)
   }, [end, duration])
 
-  return <span>{count}{suffix}</span>
+  return (
+    <span>
+      {count}
+      {suffix}
+    </span>
+  )
 }
 
 export default function InvestBiharLanding() {
@@ -52,15 +88,49 @@ export default function InvestBiharLanding() {
                 INVESTIN BIHAR
               </div>
               <nav className="hidden lg:flex space-x-4 xl:space-x-6">
-                <Link href="#" className="text-sm xl:text-base text-gray-700 hover:text-blue-600 transition-all duration-300 hover:scale-105">Home</Link>
-                <Link href="#sectors" className="text-sm xl:text-base text-gray-700 hover:text-blue-600 transition-all duration-300 hover:scale-105">Investible Sectors</Link>
-                <Link href="#policies" className="text-sm xl:text-base text-gray-700 hover:text-blue-600 transition-all duration-300 hover:scale-105">Policies</Link>
-                <Link href="#services" className="text-sm xl:text-base text-gray-700 hover:text-blue-600 transition-all duration-300 hover:scale-105">Services</Link>
-                <Link href="#resources" className="text-sm xl:text-base text-gray-700 hover:text-blue-600 transition-all duration-300 hover:scale-105">Resources</Link>
-                <Link href="#contact" className="text-sm xl:text-base text-gray-700 hover:text-blue-600 transition-all duration-300 hover:scale-105">Contact</Link>
+                <Link
+                  href="#"
+                  className="text-sm xl:text-base text-gray-700 hover:text-blue-600 transition-all duration-300 hover:scale-105"
+                >
+                  Home
+                </Link>
+                <Link
+                  href="#sectors"
+                  className="text-sm xl:text-base text-gray-700 hover:text-blue-600 transition-all duration-300 hover:scale-105"
+                >
+                  Investible Sectors
+                </Link>
+                <Link
+                  href="#policies"
+                  className="text-sm xl:text-base text-gray-700 hover:text-blue-600 transition-all duration-300 hover:scale-105"
+                >
+                  Policies
+                </Link>
+                <Link
+                  href="#services"
+                  className="text-sm xl:text-base text-gray-700 hover:text-blue-600 transition-all duration-300 hover:scale-105"
+                >
+                  Services
+                </Link>
+                <Link
+                  href="#resources"
+                  className="text-sm xl:text-base text-gray-700 hover:text-blue-600 transition-all duration-300 hover:scale-105"
+                >
+                  Resources
+                </Link>
+                <Link
+                  href="#contact"
+                  className="text-sm xl:text-base text-gray-700 hover:text-blue-600 transition-all duration-300 hover:scale-105"
+                >
+                  Contact
+                </Link>
               </nav>
             </div>
-            <Link href="https://calendly.com/abhiluies/book-an-appointment-invest-bihar-support-desk" target="_blank" rel="noopener noreferrer">
+            <Link
+              href="https://calendly.com/caabhisheksagar/30min"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <Button className="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 text-xs sm:text-sm px-3 sm:px-4 py-2">
                 <Calendar className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
                 <span className="hidden sm:inline">BOOK AN APPOINTMENT</span>
@@ -86,14 +156,16 @@ export default function InvestBiharLanding() {
         </div>
 
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className={`max-w-6xl mx-auto text-center transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+          <div
+            className={`max-w-6xl mx-auto text-center transition-all duration-1000 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
+          >
             {/* Glassmorphism card for hero content */}
-            <div className="backdrop-blur-sm  bg-white/5 rounded-2xl sm:rounded-3xl border border-white/20 shadow-2xl p-4 sm:p-6 lg:p-8 xl:p-12 mb-6 sm:mb-8">
+            <div className="backdrop-blur-sm bg-white/5 rounded-2xl sm:rounded-3xl border border-white/20 shadow-2xl p-4 sm:p-6 lg:p-8 xl:p-12 mb-6 sm:mb-8 opacity-100">
               <div className="inline-flex items-center space-x-2 bg-orange-500/20 backdrop-blur-sm rounded-full px-3 py-1.5 sm:px-4 sm:py-2 mb-4 sm:mb-6 border border-orange-300/30">
                 <Star className="w-3 h-3 sm:w-4 sm:h-4 text-orange-400" />
                 <span className="text-orange-100 text-xs sm:text-sm font-medium">India's Fastest Growing State</span>
               </div>
-              
+
               <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-bold mb-4 sm:mb-6 text-white leading-tight">
                 BIHAR: A LAND OF
                 <br />
@@ -101,11 +173,13 @@ export default function InvestBiharLanding() {
                   EMERGING OPPORTUNITIES
                 </span>
               </h1>
-              
+
               <p className="text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl mb-6 sm:mb-8 text-blue-100 max-w-3xl mx-auto leading-relaxed px-2">
                 Positioned at the Heart of India's Growth Story
                 <br />
-                <span className="text-xs sm:text-sm md:text-base lg:text-lg text-blue-200">Where tradition meets innovation, and opportunities are limitless</span>
+                <span className="text-xs sm:text-sm md:text-base lg:text-lg text-blue-200">
+                  Where tradition meets innovation, and opportunities are limitless
+                </span>
               </p>
 
               {/* Animated statistics */}
@@ -117,7 +191,7 @@ export default function InvestBiharLanding() {
                   </div>
                   <div className="text-xs sm:text-sm text-blue-200">GSDP Growth (FY25)</div>
                 </div>
-                
+
                 <div className="backdrop-blur-md bg-white/10 rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-6 border border-white/20 hover:bg-white/20 transition-all duration-300 hover:scale-105 group">
                   <DollarSign className="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8 text-orange-400 mb-2 sm:mb-3 mx-auto group-hover:scale-110 transition-transform duration-300" />
                   <div className="text-lg sm:text-xl lg:text-2xl xl:text-3xl font-bold text-white mb-1">
@@ -125,13 +199,13 @@ export default function InvestBiharLanding() {
                   </div>
                   <div className="text-xs sm:text-sm text-blue-200">Investments Grounded</div>
                 </div>
-                
+
                 <div className="backdrop-blur-md bg-white/10 rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-6 border border-white/20 hover:bg-white/20 transition-all duration-300 hover:scale-105 group">
                   <MapPin className="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8 text-orange-400 mb-2 sm:mb-3 mx-auto group-hover:scale-110 transition-transform duration-300" />
                   <div className="text-base sm:text-lg lg:text-xl xl:text-2xl font-bold text-white mb-1">Gateway</div>
                   <div className="text-xs sm:text-sm text-blue-200">to Nepal & Bangladesh</div>
                 </div>
-                
+
                 <div className="backdrop-blur-md bg-white/10 rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-6 border border-white/20 hover:bg-white/20 transition-all duration-300 hover:scale-105 group">
                   <Users className="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8 text-orange-400 mb-2 sm:mb-3 mx-auto group-hover:scale-110 transition-transform duration-300" />
                   <div className="text-lg sm:text-xl lg:text-2xl xl:text-3xl font-bold text-white mb-1">
@@ -143,14 +217,25 @@ export default function InvestBiharLanding() {
 
               {/* CTA Buttons */}
               <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center">
-                <Link href="https://calendly.com/abhiluies/book-an-appointment-invest-bihar-support-desk" target="_blank" rel="noopener noreferrer">
-                  <Button size="lg" className="w-full sm:w-auto bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white shadow-2xl hover:shadow-orange-500/25 transition-all duration-300 hover:scale-105 text-sm sm:text-base lg:text-lg px-6 sm:px-8 py-3 sm:py-4">
+                <Link
+                  href="https://calendly.com/caabhisheksagar/30min"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Button
+                    size="lg"
+                    className="w-full sm:w-auto bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white shadow-2xl hover:shadow-orange-500/25 transition-all duration-300 hover:scale-105 text-sm sm:text-base lg:text-lg px-6 sm:px-8 py-3 sm:py-4"
+                  >
                     <Calendar className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
                     BOOK AN APPOINTMENT
                     <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 ml-2" />
                   </Button>
                 </Link>
-                <Button size="lg" variant="outline" className="w-full sm:w-auto border-2 border-white/30 hover:bg-white/10 backdrop-blur-sm transition-all duration-300 hover:scale-105 text-sm sm:text-base lg:text-lg px-6 sm:px-8 py-3 sm:py-4 text-black">
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="w-full sm:w-auto border-2 border-white/30 hover:bg-white/10 backdrop-blur-sm transition-all duration-300 hover:scale-105 text-sm sm:text-base lg:text-lg px-6 sm:px-8 py-3 sm:py-4 bg-transparent text-white"
+                >
                   Explore Opportunities
                 </Button>
               </div>
@@ -181,7 +266,7 @@ export default function InvestBiharLanding() {
               Discover the compelling reasons that make Bihar India's most promising investment destination
             </p>
           </div>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
             <div className="group">
               <div className="backdrop-blur-xl bg-white/60 rounded-2xl sm:rounded-3xl border border-white/20 shadow-xl hover:shadow-2xl transition-all duration-500 hover:scale-105 p-4 sm:p-6 lg:p-8 h-full">
@@ -195,7 +280,10 @@ export default function InvestBiharLanding() {
                   </div>
                 </div>
                 <div className="text-xl sm:text-2xl lg:text-3xl font-bold text-blue-600 mb-2">7.1% GSDP Growth</div>
-                <p className="text-sm sm:text-base text-gray-600 leading-relaxed">Projected in FY 2024-25, positioning Bihar as a key driver of India's economic engine with sustained momentum.</p>
+                <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
+                  Projected in FY 2024-25, positioning Bihar as a key driver of India's economic engine with sustained
+                  momentum.
+                </p>
               </div>
             </div>
 
@@ -211,7 +299,10 @@ export default function InvestBiharLanding() {
                   </div>
                 </div>
                 <div className="text-xl sm:text-2xl lg:text-3xl font-bold text-green-600 mb-2">₹1.2 Lakh Cr+</div>
-                <p className="text-sm sm:text-base text-gray-600 leading-relaxed">Investments already grounded with MSMEs and new-age industries experiencing rapid growth across sectors.</p>
+                <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
+                  Investments already grounded with MSMEs and new-age industries experiencing rapid growth across
+                  sectors.
+                </p>
               </div>
             </div>
 
@@ -227,7 +318,10 @@ export default function InvestBiharLanding() {
                   </div>
                 </div>
                 <div className="text-xl font-bold text-purple-600 mb-2">Gateway to South Asia</div>
-                <p className="text-sm sm:text-base text-gray-600 leading-relaxed">Prime access to Nepal, Bangladesh, and Eastern India via Eastern Freight Corridor and modern infrastructure.</p>
+                <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
+                  Prime access to Nepal, Bangladesh, and Eastern India via Eastern Freight Corridor and modern
+                  infrastructure.
+                </p>
               </div>
             </div>
 
@@ -243,7 +337,10 @@ export default function InvestBiharLanding() {
                   </div>
                 </div>
                 <div className="text-xl sm:text-2xl lg:text-3xl font-bold text-orange-600 mb-2">58% under 25</div>
-                <p className="text-sm sm:text-base text-gray-600 leading-relaxed">Dynamic talent pool skilled in IT, Agritech, Manufacturing, and Services with continuous upskilling initiatives.</p>
+                <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
+                  Dynamic talent pool skilled in IT, Agritech, Manufacturing, and Services with continuous upskilling
+                  initiatives.
+                </p>
               </div>
             </div>
 
@@ -259,7 +356,10 @@ export default function InvestBiharLanding() {
                   </div>
                 </div>
                 <div className="text-xl sm:text-2xl lg:text-3xl font-bold text-red-600 mb-2">22% YoY Growth</div>
-                <p className="text-sm sm:text-base text-gray-600 leading-relaxed">Impressive export growth in FY 2023-24, specializing in Agro, Leather, Textile, and Engineering products.</p>
+                <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
+                  Impressive export growth in FY 2023-24, specializing in Agro, Leather, Textile, and Engineering
+                  products.
+                </p>
               </div>
             </div>
 
@@ -275,7 +375,9 @@ export default function InvestBiharLanding() {
                   </div>
                 </div>
                 <div className="text-xl font-bold text-indigo-600 mb-2">#1 in Eastern Region</div>
-                <p className="text-sm sm:text-base text-gray-600 leading-relaxed">Leading in Ease of Doing Business with streamlined processes and investor-friendly policies.</p>
+                <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
+                  Leading in Ease of Doing Business with streamlined processes and investor-friendly policies.
+                </p>
               </div>
             </div>
           </div>
@@ -300,18 +402,60 @@ export default function InvestBiharLanding() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-12">
             {[
-              { icon: Factory, title: "Food Processing", desc: "Cold chains, mega food parks", color: "from-green-500 to-green-600" },
-              { icon: Shirt, title: "Textiles & Leather", desc: "Garment hubs, leather goods", color: "from-purple-500 to-purple-600" },
-              { icon: Sun, title: "Renewable Energy", desc: "Solar parks, biomass clusters", color: "from-yellow-500 to-orange-500" },
-              { icon: Monitor, title: "Information Technology", desc: "IT Parks, Digital Infrastructure", color: "from-blue-500 to-blue-600" },
-              { icon: GraduationCap, title: "Education & Skilling", desc: "EdTech, vocational hubs", color: "from-indigo-500 to-indigo-600" },
-              { icon: Camera, title: "Tourism & Heritage", desc: "Spiritual circuits, eco-tourism", color: "from-pink-500 to-pink-600" },
-              { icon: Truck, title: "Warehousing & Logistics", desc: "Multi-modal hubs, dry ports", color: "from-gray-500 to-gray-600" },
-              { icon: Building, title: "Manufacturing", desc: "Industrial parks, SEZs", color: "from-red-500 to-red-600" }
+              {
+                icon: Factory,
+                title: "Food Processing",
+                desc: "Cold chains, mega food parks",
+                color: "from-green-500 to-green-600",
+              },
+              {
+                icon: Shirt,
+                title: "Textiles & Leather",
+                desc: "Garment hubs, leather goods",
+                color: "from-purple-500 to-purple-600",
+              },
+              {
+                icon: Sun,
+                title: "Renewable Energy",
+                desc: "Solar parks, biomass clusters",
+                color: "from-yellow-500 to-orange-500",
+              },
+              {
+                icon: Monitor,
+                title: "Information Technology",
+                desc: "IT Parks, Digital Infrastructure",
+                color: "from-blue-500 to-blue-600",
+              },
+              {
+                icon: GraduationCap,
+                title: "Education & Skilling",
+                desc: "EdTech, vocational hubs",
+                color: "from-indigo-500 to-indigo-600",
+              },
+              {
+                icon: Camera,
+                title: "Tourism & Heritage",
+                desc: "Spiritual circuits, eco-tourism",
+                color: "from-pink-500 to-pink-600",
+              },
+              {
+                icon: Truck,
+                title: "Warehousing & Logistics",
+                desc: "Multi-modal hubs, dry ports",
+                color: "from-gray-500 to-gray-600",
+              },
+              {
+                icon: Building,
+                title: "Manufacturing",
+                desc: "Industrial parks, SEZs",
+                color: "from-red-500 to-red-600",
+              },
             ].map((sector, index) => (
               <div key={index} className="group">
                 <div className="backdrop-blur-xl bg-white/70 rounded-2xl border border-white/20 shadow-lg hover:shadow-2xl transition-all duration-500 hover:scale-105 p-6 h-full">
-                  <div className={`p-3 bg-gradient-to-r ${sector.color} rounded-xl mb-4 w-fit group-hover:scale-110 transition-transform duration-300`}>
+                  <div
+                    className={`p-3 bg-gradient-to-r ${sector.color} rounded-xl mb-4 w-fit group-hover:scale-110 transition-transform duration-300`}
+                  >
                     <sector.icon className="w-6 h-6 text-white" />
                   </div>
                   <h3 className="text-lg font-bold text-gray-800 mb-2">{sector.title}</h3>
@@ -342,7 +486,7 @@ export default function InvestBiharLanding() {
                 </div>
                 <h3 className="text-2xl font-bold">Investment Opportunity</h3>
               </div>
-              
+
               <div className="space-y-4 mb-8">
                 <div className="flex items-start space-x-3">
                   <div className="w-2 h-2 bg-orange-400 rounded-full mt-2 flex-shrink-0"></div>
@@ -361,7 +505,7 @@ export default function InvestBiharLanding() {
                   <p className="text-blue-100">Emerging sectors like IT, Food Processing, and Renewable Energy</p>
                 </div>
               </div>
-              
+
               <Button className="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
                 Learn More
                 <ArrowRight className="w-4 h-4 ml-2" />
@@ -376,43 +520,52 @@ export default function InvestBiharLanding() {
                 </div>
                 <h3 className="text-2xl font-bold text-gray-800">Latest Updates</h3>
               </div>
-              
+
               <div className="space-y-6">
                 {[
                   {
                     title: "₹5,000 Cr Agro-Industrial Corridor Launched",
                     date: "28 July 2025",
                     desc: "Major infrastructure development for agricultural processing and value addition",
-                    color: "border-l-blue-500"
+                    color: "border-l-blue-500",
                   },
                   {
                     title: "Mega Textile Park Approved (PM MITRA) - Bhagalpur",
                     date: "20 July 2025",
                     desc: "Boosting textile manufacturing capabilities with world-class infrastructure",
-                    color: "border-l-green-500"
+                    color: "border-l-green-500",
                   },
                   {
                     title: "India-Nepal Trade Zone to be Operational by 2026",
                     date: "14 July 2025",
                     desc: "Enhanced cross-border trade opportunities and economic cooperation",
-                    color: "border-l-purple-500"
+                    color: "border-l-purple-500",
                   },
                   {
                     title: "Bihar #1 in Ease-of-Doing-Business (Eastern Region)",
                     date: "10 July 2025",
                     desc: "Recognition for business-friendly policies and administrative reforms",
-                    color: "border-l-orange-500"
-                  }
+                    color: "border-l-orange-500",
+                  },
                 ].map((update, index) => (
                   <div key={index} className="group">
-                    <div className={`backdrop-blur-xl bg-white/70 rounded-2xl border-l-4 ${update.color} border-r border-t border-b border-white/20 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-102 p-6`}>
+                    <div
+                      className={`backdrop-blur-xl bg-white/70 rounded-2xl border-l-4 ${update.color} border-r border-t border-b border-white/20 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-102 p-6`}
+                    >
                       <div className="flex justify-between items-start mb-3">
-                        <h4 className="font-bold text-gray-800 group-hover:text-blue-600 transition-colors duration-300">{update.title}</h4>
-                        <Badge variant="secondary" className="bg-gray-100 text-gray-600">{update.date}</Badge>
+                        <h4 className="font-bold text-gray-800 group-hover:text-blue-600 transition-colors duration-300">
+                          {update.title}
+                        </h4>
+                        <Badge variant="secondary" className="bg-gray-100 text-gray-600">
+                          {update.date}
+                        </Badge>
                       </div>
                       <p className="text-gray-600 text-sm mb-3 leading-relaxed">{update.desc}</p>
-                      <Link href="#" className="text-blue-600 text-sm hover:text-blue-800 transition-colors duration-300 flex items-center">
-                        Know More 
+                      <Link
+                        href="#"
+                        className="text-blue-600 text-sm hover:text-blue-800 transition-colors duration-300 flex items-center"
+                      >
+                        Know More
                         <ArrowRight className="w-3 h-3 ml-1" />
                       </Link>
                     </div>
@@ -447,42 +600,38 @@ export default function InvestBiharLanding() {
                 icon: Search,
                 title: "Investor Targeting",
                 desc: "Global investor engagement based on Bihar's sectoral strength. Tailored opportunities for startups, MSMEs, and global corporations.",
-                color: "from-blue-500 to-blue-600"
+                color: "from-blue-500 to-blue-600",
               },
               {
                 icon: Megaphone,
                 title: "Investment Promotion",
                 desc: "Showcasing Bihar at national & international summits. State-led delegations, investor meets, and trade roadshows.",
-                color: "from-green-500 to-green-600"
+                color: "from-green-500 to-green-600",
               },
               {
                 icon: FileText,
                 title: "Policy Intelligence",
                 desc: "Access to detailed State & Central policy guides. Sectoral reports, plug-and-play business models with funding visibility.",
-                color: "from-purple-500 to-purple-600"
+                color: "from-purple-500 to-purple-600",
               },
               {
                 icon: Building,
                 title: "Investor Facilitation",
                 desc: "End-to-end support for Land Identification, Regulatory Clearances, Government Incentives, and Strategic location analysis.",
-                color: "from-orange-500 to-orange-600"
+                color: "from-orange-500 to-orange-600",
               },
               {
                 icon: HandHeart,
                 title: "Post-Investment Support",
                 desc: "Operational assistance, reinvestment & expansion support, escalation handling and Government coordination.",
-                color: "from-red-500 to-red-600"
+                color: "from-red-500 to-red-600",
               },
-              {
-                icon: Briefcase,
-                title: "Corporate & Tax Advisory",
-                desc: "Corporate Services, Forensic Audit Services, Income Tax & GST Services in partnership with domain experts.",
-                color: "from-indigo-500 to-indigo-600"
-              }
             ].map((service, index) => (
               <div key={index} className="group">
                 <div className="backdrop-blur-xl bg-white/70 rounded-2xl sm:rounded-3xl border border-white/20 shadow-lg hover:shadow-2xl transition-all duration-500 hover:scale-105 p-4 sm:p-6 lg:p-8 h-full text-center">
-                  <div className={`p-3 sm:p-4 bg-gradient-to-r ${service.color} rounded-xl sm:rounded-2xl w-fit mx-auto mb-4 sm:mb-6 group-hover:scale-110 transition-transform duration-300`}>
+                  <div
+                    className={`p-3 sm:p-4 bg-gradient-to-r ${service.color} rounded-xl sm:rounded-2xl w-fit mx-auto mb-4 sm:mb-6 group-hover:scale-110 transition-transform duration-300`}
+                  >
                     <service.icon className="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8 text-white" />
                   </div>
                   <h3 className="text-lg sm:text-xl font-bold text-gray-800 mb-3 sm:mb-4">{service.title}</h3>
@@ -490,24 +639,29 @@ export default function InvestBiharLanding() {
                 </div>
               </div>
             ))}
-          </div>
 
-          {/* View More Button */}
-          <div className="text-center mb-8 sm:mb-12">
-            <Button 
-              onClick={() => setShowAllServices(!showAllServices)}
-              className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 px-6 sm:px-8 py-3 sm:py-4"
-            >
-              {showAllServices ? 'View Less Services' : 'View More Services'}
-              <ChevronRight className={`w-4 h-4 ml-2 transition-transform duration-300 ${showAllServices ? 'rotate-90' : ''}`} />
-            </Button>
+            <div className="group cursor-pointer" onClick={() => setShowAllServices(!showAllServices)}>
+              <div className="backdrop-blur-xl bg-white/70 rounded-2xl sm:rounded-3xl border border-white/20 shadow-lg hover:shadow-2xl transition-all duration-500 hover:scale-105 p-4 sm:p-6 lg:p-8 h-full flex items-center justify-center">
+                <div className="text-center">
+                  <div className="p-3 sm:p-4 bg-gradient-to-r from-gray-500 to-gray-600 rounded-xl sm:rounded-2xl w-fit mx-auto mb-4 sm:mb-6 group-hover:scale-110 transition-transform duration-300">
+                    <ChevronRight
+                      className={`w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8 text-white transition-transform duration-300 ${showAllServices ? "rotate-90" : ""}`}
+                    />
+                  </div>
+                  <Button className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-lg hover:shadow-xl transition-all duration-300 px-4 sm:px-6 py-2 sm:py-3 pointer-events-none">
+                    {showAllServices ? "View Less Services" : "View More Services"}
+                  </Button>
+                </div>
+              </div>
+            </div>
           </div>
 
           {/* Expanded Services - Conditionally Visible */}
-          <div className={`transition-all duration-500 overflow-hidden ${showAllServices ? 'max-h-none opacity-100' : 'max-h-0 opacity-0'}`}>
+          <div
+            className={`transition-all duration-500 overflow-hidden ${showAllServices ? "max-h-none opacity-100" : "max-h-0 opacity-0"}`}
+          >
             {showAllServices && (
               <div className="space-y-8 sm:space-y-12">
-                
                 {/* Corporate Services */}
                 <div className="backdrop-blur-xl bg-white/60 rounded-2xl sm:rounded-3xl border border-white/20 shadow-xl p-4 sm:p-6 lg:p-8">
                   <div className="flex items-center space-x-3 mb-4 sm:mb-6">
@@ -522,7 +676,7 @@ export default function InvestBiharLanding() {
                       "Secretarial Compliances (MCA ROC filings, DIR-3 KYC, etc.)",
                       "Annual Return Filing (MGT-7, AOC-4)",
                       "Shareholder & Board Meeting Assistance",
-                      "Corporate Restructuring Support"
+                      "Corporate Restructuring Support",
                     ].map((service, index) => (
                       <div key={index} className="flex items-start space-x-2">
                         <div className="w-1.5 h-1.5 bg-blue-500 rounded-full mt-2 flex-shrink-0"></div>
@@ -548,7 +702,7 @@ export default function InvestBiharLanding() {
                       "Tax Planning & Savings Advisory",
                       "Tax Audit u/s 44AB",
                       "Representation before Income Tax Authorities",
-                      "International Taxation & DTAA Advisory"
+                      "International Taxation & DTAA Advisory",
                     ].map((service, index) => (
                       <div key={index} className="flex items-start space-x-2">
                         <div className="w-1.5 h-1.5 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
@@ -574,7 +728,7 @@ export default function InvestBiharLanding() {
                       "LUT/Bond for Exporters",
                       "Input Tax Credit Reconciliation & Advisory",
                       "GST Refunds (Export/ITC)",
-                      "GST Assessment & Appeal Support"
+                      "GST Assessment & Appeal Support",
                     ].map((service, index) => (
                       <div key={index} className="flex items-start space-x-2">
                         <div className="w-1.5 h-1.5 bg-purple-500 rounded-full mt-2 flex-shrink-0"></div>
@@ -600,7 +754,7 @@ export default function InvestBiharLanding() {
                       "Forensic Audit",
                       "Stock & Inventory Audit",
                       "NGO Audit & Trust Audit",
-                      "System & Process Audit"
+                      "System & Process Audit",
                     ].map((service, index) => (
                       <div key={index} className="flex items-start space-x-2">
                         <div className="w-1.5 h-1.5 bg-orange-500 rounded-full mt-2 flex-shrink-0"></div>
@@ -618,22 +772,20 @@ export default function InvestBiharLanding() {
                     </div>
                     <h3 className="text-xl sm:text-2xl font-bold text-gray-800">Other Advisory Services</h3>
                   </div>
-                  
+
                   <div className="space-y-6">
                     {/* Due Diligence */}
                     <div>
                       <h4 className="text-lg font-semibold text-gray-800 mb-3">Due Diligence</h4>
                       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                        {[
-                          "Financial, Legal, and Tax DD",
-                          "Vendor Due Diligence",
-                          "Start-up Exit Due Diligence"
-                        ].map((service, index) => (
-                          <div key={index} className="flex items-start space-x-2">
-                            <div className="w-1.5 h-1.5 bg-red-500 rounded-full mt-2 flex-shrink-0"></div>
-                            <span className="text-sm sm:text-base text-gray-700">{service}</span>
-                          </div>
-                        ))}
+                        {["Financial, Legal, and Tax DD", "Vendor Due Diligence", "Start-up Exit Due Diligence"].map(
+                          (service, index) => (
+                            <div key={index} className="flex items-start space-x-2">
+                              <div className="w-1.5 h-1.5 bg-red-500 rounded-full mt-2 flex-shrink-0"></div>
+                              <span className="text-sm sm:text-base text-gray-700">{service}</span>
+                            </div>
+                          ),
+                        )}
                       </div>
                     </div>
 
@@ -641,16 +793,14 @@ export default function InvestBiharLanding() {
                     <div>
                       <h4 className="text-lg font-semibold text-gray-800 mb-3">Merger & Acquisition</h4>
                       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                        {[
-                          "Deal Structuring",
-                          "Cross-Border M&A Support",
-                          "Business Combination Advisory"
-                        ].map((service, index) => (
-                          <div key={index} className="flex items-start space-x-2">
-                            <div className="w-1.5 h-1.5 bg-red-500 rounded-full mt-2 flex-shrink-0"></div>
-                            <span className="text-sm sm:text-base text-gray-700">{service}</span>
-                          </div>
-                        ))}
+                        {["Deal Structuring", "Cross-Border M&A Support", "Business Combination Advisory"].map(
+                          (service, index) => (
+                            <div key={index} className="flex items-start space-x-2">
+                              <div className="w-1.5 h-1.5 bg-red-500 rounded-full mt-2 flex-shrink-0"></div>
+                              <span className="text-sm sm:text-base text-gray-700">{service}</span>
+                            </div>
+                          ),
+                        )}
                       </div>
                     </div>
 
@@ -661,7 +811,7 @@ export default function InvestBiharLanding() {
                         {[
                           "Business Valuation (DCF, NAV, Comparable)",
                           "Start-up Valuation",
-                          "Valuation under Companies Act & FEMA"
+                          "Valuation under Companies Act & FEMA",
                         ].map((service, index) => (
                           <div key={index} className="flex items-start space-x-2">
                             <div className="w-1.5 h-1.5 bg-red-500 rounded-full mt-2 flex-shrink-0"></div>
@@ -678,7 +828,7 @@ export default function InvestBiharLanding() {
                         {[
                           "FEMA/RBI Compliance (FDI, ODI, ECB)",
                           "Transfer Pricing Documentation",
-                          "Representation in NCLT/NCLAT Cases"
+                          "Representation in NCLT/NCLAT Cases",
                         ].map((service, index) => (
                           <div key={index} className="flex items-start space-x-2">
                             <div className="w-1.5 h-1.5 bg-red-500 rounded-full mt-2 flex-shrink-0"></div>
@@ -704,7 +854,7 @@ export default function InvestBiharLanding() {
                       "Detailed Project Report (DPR) Preparation",
                       "Viability/Feasibility Studies",
                       "Break-even & ROI Analysis",
-                      "Investor Pitch Decks"
+                      "Investor Pitch Decks",
                     ].map((service, index) => (
                       <div key={index} className="flex items-start space-x-2">
                         <div className="w-1.5 h-1.5 bg-indigo-500 rounded-full mt-2 flex-shrink-0"></div>
@@ -728,7 +878,7 @@ export default function InvestBiharLanding() {
                       "Industry-Specific Licenses (FSSAI, ISO, IEC)",
                       "Legal Compliances Tracker (Labor Laws, PF/ESI)",
                       "SEBI, RBI, FEMA Guidance",
-                      "NCLT/NCLAT Filing Support"
+                      "NCLT/NCLAT Filing Support",
                     ].map((service, index) => (
                       <div key={index} className="flex items-start space-x-2">
                         <div className="w-1.5 h-1.5 bg-pink-500 rounded-full mt-2 flex-shrink-0"></div>
@@ -753,7 +903,7 @@ export default function InvestBiharLanding() {
                       "Subsidy Advisory & Certification",
                       "ESOP Structuring",
                       "Angel/Seed Fund Connect",
-                      "Udyam & Udyog Aadhar Support"
+                      "Udyam & Udyog Aadhar Support",
                     ].map((service, index) => (
                       <div key={index} className="flex items-start space-x-2">
                         <div className="w-1.5 h-1.5 bg-teal-500 rounded-full mt-2 flex-shrink-0"></div>
@@ -769,7 +919,9 @@ export default function InvestBiharLanding() {
                     <div className="p-2 sm:p-3 bg-gradient-to-r from-emerald-500 to-emerald-600 rounded-xl">
                       <GlobeIcon className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
                     </div>
-                    <h3 className="text-xl sm:text-2xl font-bold text-gray-800">Green Investment & ESG Compliance Advisory</h3>
+                    <h3 className="text-xl sm:text-2xl font-bold text-gray-800">
+                      Green Investment & ESG Compliance Advisory
+                    </h3>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
                     {[
@@ -777,7 +929,7 @@ export default function InvestBiharLanding() {
                       "Green Project Advisory (Solar, Biogas, EVs)",
                       "Carbon Credit Advisory",
                       "BRSR Reporting (for listed entities)",
-                      "CSR Strategy & Compliance"
+                      "CSR Strategy & Compliance",
                     ].map((service, index) => (
                       <div key={index} className="flex items-start space-x-2">
                         <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full mt-2 flex-shrink-0"></div>
@@ -801,7 +953,7 @@ export default function InvestBiharLanding() {
                       "Approval & Incentive Tracker",
                       "Tax & Compliance Calculators",
                       "Investment Readiness Checker",
-                      "E-document Locker"
+                      "E-document Locker",
                     ].map((service, index) => (
                       <div key={index} className="flex items-start space-x-2">
                         <div className="w-1.5 h-1.5 bg-cyan-500 rounded-full mt-2 flex-shrink-0"></div>
@@ -825,7 +977,7 @@ export default function InvestBiharLanding() {
                       "Partnership with Skill Centres",
                       "Access to Apprenticeship Network",
                       "Support for Manpower Planning",
-                      "Talent-Industry Bridge Programs"
+                      "Talent-Industry Bridge Programs",
                     ].map((service, index) => (
                       <div key={index} className="flex items-start space-x-2">
                         <div className="w-1.5 h-1.5 bg-amber-500 rounded-full mt-2 flex-shrink-0"></div>
@@ -849,7 +1001,7 @@ export default function InvestBiharLanding() {
                       "Investment Facilitation Desk",
                       "Local Partner Identification",
                       "Land Bank Advisory",
-                      "Language & Documentation Support (for Intl. clients)"
+                      "Language & Documentation Support (for Intl. clients)",
                     ].map((service, index) => (
                       <div key={index} className="flex items-start space-x-2">
                         <div className="w-1.5 h-1.5 bg-slate-500 rounded-full mt-2 flex-shrink-0"></div>
@@ -864,7 +1016,7 @@ export default function InvestBiharLanding() {
                   <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold mb-6 sm:mb-8 text-center">
                     🌍 Additional Sections for National & International Clients
                   </h2>
-                  
+
                   <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
                     {/* International Investor Desk */}
                     <div className="backdrop-blur-sm bg-white/10 rounded-xl p-4 sm:p-6">
@@ -878,7 +1030,7 @@ export default function InvestBiharLanding() {
                           "FDI Route Advisory (Automatic/Government)",
                           "Repatriation Guidance",
                           "Assistance in Consulate / Embassy liaison",
-                          "Joint Venture / Franchise Setup"
+                          "Joint Venture / Franchise Setup",
                         ].map((service, index) => (
                           <div key={index} className="flex items-start space-x-2">
                             <div className="w-1.5 h-1.5 bg-orange-300 rounded-full mt-2 flex-shrink-0"></div>
@@ -899,7 +1051,7 @@ export default function InvestBiharLanding() {
                           "Central + State Level Subsidies & Incentives",
                           "Auto Eligibility Checker",
                           "Export Promotion & SEZ Benefits",
-                          "Plug & Play Scheme Matching Engine"
+                          "Plug & Play Scheme Matching Engine",
                         ].map((service, index) => (
                           <div key={index} className="flex items-start space-x-2">
                             <div className="w-1.5 h-1.5 bg-orange-300 rounded-full mt-2 flex-shrink-0"></div>
@@ -920,7 +1072,7 @@ export default function InvestBiharLanding() {
                           "State Industrial Promotion Assistance",
                           "Pre-approval Consultation",
                           "Single-Window Clearance Support",
-                          "Customised Investor Facilitation Cell"
+                          "Customised Investor Facilitation Cell",
                         ].map((service, index) => (
                           <div key={index} className="flex items-start space-x-2">
                             <div className="w-1.5 h-1.5 bg-orange-300 rounded-full mt-2 flex-shrink-0"></div>
@@ -934,14 +1086,13 @@ export default function InvestBiharLanding() {
                   {/* Multilingual & Localisation Support */}
                   <div className="mt-6 sm:mt-8 backdrop-blur-sm bg-white/10 rounded-xl p-4 sm:p-6">
                     <h3 className="text-lg sm:text-xl font-bold mb-4 flex items-center">
-                      <GlobeIcon className="w-5 h-5 mr-2" />
-                      🌐 Multilingual & Localisation Support
+                      <GlobeIcon className="w-5 h-5 mr-2" />🌐 Multilingual & Localisation Support
                     </h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                       {[
                         "Documentation in investor's language (English, Hindi, French, etc.)",
                         "Dedicated local support team",
-                        "Real-time interpretation for meetings"
+                        "Real-time interpretation for meetings",
                       ].map((service, index) => (
                         <div key={index} className="flex items-start space-x-2">
                           <div className="w-1.5 h-1.5 bg-orange-300 rounded-full mt-2 flex-shrink-0"></div>
@@ -954,8 +1105,15 @@ export default function InvestBiharLanding() {
 
                 {/* Call to Action */}
                 <div className="text-center mt-8 sm:mt-12">
-                  <Link href="https://calendly.com/abhiluies/book-an-appointment-invest-bihar-support-desk" target="_blank" rel="noopener noreferrer">
-                    <Button size="lg" className="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white shadow-2xl hover:shadow-orange-500/25 transition-all duration-300 hover:scale-105 text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-4">
+                  <Link
+                    href="https://calendly.com/caabhisheksagar/30min"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Button
+                      size="lg"
+                      className="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white shadow-2xl hover:shadow-orange-500/25 transition-all duration-300 hover:scale-105 text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-4"
+                    >
                       <Calendar className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
                       BOOK CONSULTATION FOR DETAILED SERVICES
                       <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 ml-2" />
@@ -990,7 +1148,7 @@ export default function InvestBiharLanding() {
               "State Export Promotion Policy",
               "Budget Highlights 2025-26",
               "Bihar Industrial Infrastructure Map",
-              "Ease of Doing Business Reforms Tracker"
+              "Ease of Doing Business Reforms Tracker",
             ].map((resource, index) => (
               <div key={index} className="group">
                 <div className="backdrop-blur-xl bg-white/70 rounded-2xl border border-white/20 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 p-6">
@@ -1000,7 +1158,11 @@ export default function InvestBiharLanding() {
                     </div>
                     <h3 className="font-bold text-gray-800 flex-1">{resource}</h3>
                   </div>
-                  <Button variant="outline" size="sm" className="w-full border-blue-200 text-blue-600 hover:bg-blue-50 transition-all duration-300">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="w-full border-blue-200 text-blue-600 hover:bg-blue-50 transition-all duration-300 bg-transparent"
+                  >
                     Download PDF
                     <Download className="w-4 h-4 ml-2" />
                   </Button>
@@ -1016,32 +1178,41 @@ export default function InvestBiharLanding() {
         <div className="absolute inset-0 bg-gradient-to-br from-blue-900 via-blue-800 to-indigo-900">
           <div className="absolute inset-0 bg-[url('/placeholder-u8gln.png')] bg-cover bg-center opacity-20"></div>
         </div>
-        
+
         <div className="container mx-auto px-4 relative z-10">
           <div className="backdrop-blur-xl bg-white/10 rounded-3xl border border-white/20 shadow-2xl p-12 text-center max-w-4xl mx-auto">
             <div className="inline-flex items-center space-x-2 bg-orange-500/20 backdrop-blur-sm rounded-full px-4 py-2 mb-6 border border-orange-300/30">
               <Star className="w-4 h-4 text-orange-400" />
               <span className="text-orange-100 text-sm font-medium">Ready to Start?</span>
             </div>
-            
-            <h2 className="text-4xl lg:text-5xl font-bold mb-6 text-white">
-              Ready to Invest in Bihar?
-            </h2>
+
+            <h2 className="text-4xl lg:text-5xl font-bold mb-6 text-white">Ready to Invest in Bihar?</h2>
             <p className="text-xl mb-8 text-blue-100 max-w-2xl mx-auto leading-relaxed">
               Discover live projects, explore incentives, and meet our investment experts.
               <br />
               <span className="text-lg">Your success story begins here.</span>
             </p>
-            
+
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href="https://calendly.com/abhiluies/book-an-appointment-invest-bihar-support-desk" target="_blank" rel="noopener noreferrer">
-                <Button size="lg" className="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white shadow-2xl hover:shadow-orange-500/25 transition-all duration-300 hover:scale-105 text-lg px-8 py-4">
+              <Link
+                href="https://calendly.com/caabhisheksagar/30min"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Button
+                  size="lg"
+                  className="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white shadow-2xl hover:shadow-orange-500/25 transition-all duration-300 hover:scale-105 text-lg px-8 py-4"
+                >
                   <Calendar className="w-5 h-5 mr-2" />
                   BOOK AN APPOINTMENT
                   <ArrowRight className="w-5 h-5 ml-2" />
                 </Button>
               </Link>
-              <Button size="lg" variant="outline" className="border-2 border-white/30 hover:bg-white/10 backdrop-blur-sm transition-all duration-300 hover:scale-105 text-lg px-8 py-4 text-black">
+              <Button
+                size="lg"
+                variant="outline"
+                className="border-2 border-white/30 hover:bg-white/10 backdrop-blur-sm transition-all duration-300 hover:scale-105 text-lg px-8 py-4 bg-transparent text-white"
+              >
                 KNOW MORE
               </Button>
             </div>
@@ -1058,9 +1229,7 @@ export default function InvestBiharLanding() {
                 INVESTIN BIHAR
               </h3>
               <p className="text-gray-300 mb-4 sm:mb-6 leading-relaxed text-sm sm:text-base">
-                Department of Industries, Government of Bihar
-                <br />
-                Empowering investments, driving growth, creating opportunities for a prosperous Bihar.
+                Powered by CA Abhishek Sagar
               </p>
               <div className="space-y-2 sm:space-y-3">
                 <div className="flex items-center space-x-3">
@@ -1073,25 +1242,45 @@ export default function InvestBiharLanding() {
                   <div className="p-1.5 sm:p-2 bg-blue-600 rounded-lg">
                     <Mail className="w-3 h-3 sm:w-4 sm:h-4" />
                   </div>
-                  <span className="text-gray-300 text-sm sm:text-base">invest@bihar.gov.in</span>
+                  <span className="text-gray-300 text-sm sm:text-base">Abhishekkumar82673@gmail.com</span>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <div className="p-1.5 sm:p-2 bg-blue-600 rounded-lg">
+                    <MapPin className="w-3 h-3 sm:w-4 sm:h-4" />
+                  </div>
+                  <span className="text-gray-300 text-sm sm:text-base">Office: Boring Road, Patna Bihar</span>
                 </div>
               </div>
             </div>
-            
+
             <div>
               <h4 className="text-base sm:text-lg font-semibold mb-4 sm:mb-6">Quick Links</h4>
               <div className="space-y-2 sm:space-y-3">
                 {["Terms", "Privacy", "Sitemap", "Policies", "Resources"].map((link) => (
-                  <Link key={link} href="#" className="block text-gray-300 hover:text-white transition-colors duration-300 hover:translate-x-1 text-sm sm:text-base">
+                  <Link
+                    key={link}
+                    href="#"
+                    className="block text-gray-300 hover:text-white transition-colors duration-300 hover:translate-x-1 text-sm sm:text-base"
+                  >
                     {link}
                   </Link>
                 ))}
               </div>
             </div>
-            
+
             <div>
               <h4 className="text-base sm:text-lg font-semibold mb-4 sm:mb-6">Get Started</h4>
-              <Link href="https://calendly.com/abhiluies/book-an-appointment-invest-bihar-support-desk" target="_blank" rel="noopener noreferrer">
+              <Link href="mailto:Abhishekkumar82673@gmail.com">
+                <Button className="bg-gradient-to-r from-blue-500 to-indigo-500 hover:from-blue-600 hover:to-indigo-600 w-full mb-3 sm:mb-4 transition-all duration-300 hover:scale-105 text-sm sm:text-base py-2 sm:py-3">
+                  <Mail className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
+                  Contact Us
+                </Button>
+              </Link>
+              <Link
+                href="https://calendly.com/caabhisheksagar/30min"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <Button className="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 w-full mb-3 sm:mb-4 transition-all duration-300 hover:scale-105 text-sm sm:text-base py-2 sm:py-3">
                   <Calendar className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
                   <span className="hidden sm:inline">BOOK APPOINTMENT</span>
@@ -1103,11 +1292,40 @@ export default function InvestBiharLanding() {
               </p>
             </div>
           </div>
-          
-          <div className="border-t border-gray-700 pt-6 sm:pt-8 text-center">
-            <p className="text-gray-400 text-xs sm:text-sm">
-              © 2025 Invest In Bihar. All Rights Reserved.
-            </p>
+
+          <div className="border-t border-gray-700 pt-6 sm:pt-8">
+            <div className="flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0">
+              <div className="flex flex-col sm:flex-row items-center space-y-2 sm:space-y-0 sm:space-x-6">
+                <p className="text-gray-400 text-xs sm:text-sm">Powered by CA Abhishek Sagar</p>
+                <div className="flex items-center space-x-4">
+                  <Link
+                    href="https://instagram.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-gray-400 hover:text-pink-400 transition-colors duration-300"
+                  >
+                    <Instagram className="w-5 h-5" />
+                  </Link>
+                  <Link
+                    href="https://facebook.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-gray-400 hover:text-blue-400 transition-colors duration-300"
+                  >
+                    <Facebook className="w-5 h-5" />
+                  </Link>
+                  <Link
+                    href="https://linkedin.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-gray-400 hover:text-blue-300 transition-colors duration-300"
+                  >
+                    <Linkedin className="w-5 h-5" />
+                  </Link>
+                </div>
+              </div>
+              <p className="text-gray-400 text-xs sm:text-sm">© 2025 Invest In Bihar. All Rights Reserved.</p>
+            </div>
           </div>
         </div>
       </footer>
