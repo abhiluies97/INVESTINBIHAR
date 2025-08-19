@@ -1242,7 +1242,7 @@ export default function InvestBiharLanding() {
                   <div className="p-1.5 sm:p-2 bg-blue-600 rounded-lg">
                     <Mail className="w-3 h-3 sm:w-4 sm:h-4" />
                   </div>
-                  <span className="text-gray-300 text-sm sm:text-base">Abhishekkumar82673@gmail.com</span>
+                  <span className="text-gray-300 text-sm sm:text-base">caabhisheksagar@gmail.com</span>
                 </div>
                 <div className="flex items-center space-x-3">
                   <div className="p-1.5 sm:p-2 bg-blue-600 rounded-lg">
