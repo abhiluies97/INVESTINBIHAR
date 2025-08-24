@@ -37,6 +37,7 @@ import {
 } from "lucide-react"
 import Link from "next/link"
 import { useEffect, useState } from "react"
+import Image from "next/image"
 
 // Counter Animation Component
 function AnimatedCounter({ end, duration = 2000, suffix = "" }: { end: number; duration?: number; suffix?: string }) {
@@ -80,12 +81,19 @@ export default function InvestBiharLanding() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100">
       {/* Header */}
-      <header className="fixed top-0 w-full z-50 backdrop-blur-md bg-white/80 border-b border-white/20 shadow-lg">
+      <header className="fixed top-0 w-full z-50 backdrop-blur-md bg-white/100 border-b border-white/20 shadow-lg">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4">
           <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-4 lg:space-x-8">
-              <div className="text-lg sm:text-xl lg:text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
-                INVESTIN BIHAR
+            <div className="flex items-center space-x-4 lg:space-x-15">
+              <div className="flex items-center">
+                <Image
+                  src="/invest-bihar-logo.png"
+                  alt="Invest in Bihar Logo"
+                  width={180}
+                  height={60}
+                  className="h-8 sm:h-10 lg:h-12 w-auto"
+                  priority={true}
+                />
               </div>
               <nav className="hidden lg:flex space-x-4 xl:space-x-6">
                 <Link
@@ -126,11 +134,7 @@ export default function InvestBiharLanding() {
                 </Link>
               </nav>
             </div>
-            <Link
-              href="https://calendly.com/caabhisheksagar/30min"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <Link href="https://calendly.com/caabhisheksagar/30min" target="_blank" rel="noopener noreferrer">
               <Button className="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 text-xs sm:text-sm px-3 sm:px-4 py-2">
                 <Calendar className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
                 <span className="hidden sm:inline">BOOK AN APPOINTMENT</span>
@@ -217,11 +221,7 @@ export default function InvestBiharLanding() {
 
               {/* CTA Buttons */}
               <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center">
-                <Link
-                  href="https://calendly.com/caabhisheksagar/30min"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <Link href="https://calendly.com/caabhisheksagar/30min" target="_blank" rel="noopener noreferrer">
                   <Button
                     size="lg"
                     className="w-full sm:w-auto bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white shadow-2xl hover:shadow-orange-500/25 transition-all duration-300 hover:scale-105 text-sm sm:text-base lg:text-lg px-6 sm:px-8 py-3 sm:py-4"
@@ -1105,11 +1105,7 @@ export default function InvestBiharLanding() {
 
                 {/* Call to Action */}
                 <div className="text-center mt-8 sm:mt-12">
-                  <Link
-                    href="https://calendly.com/caabhisheksagar/30min"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
+                  <Link href="https://calendly.com/caabhisheksagar/30min" target="_blank" rel="noopener noreferrer">
                     <Button
                       size="lg"
                       className="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white shadow-2xl hover:shadow-orange-500/25 transition-all duration-300 hover:scale-105 text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-4"
@@ -1194,11 +1190,7 @@ export default function InvestBiharLanding() {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link
-                href="https://calendly.com/caabhisheksagar/30min"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <Link href="https://calendly.com/caabhisheksagar/30min" target="_blank" rel="noopener noreferrer">
                 <Button
                   size="lg"
                   className="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white shadow-2xl hover:shadow-orange-500/25 transition-all duration-300 hover:scale-105 text-lg px-8 py-4"
@@ -1225,9 +1217,14 @@ export default function InvestBiharLanding() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 mb-8 sm:mb-12">
             <div className="sm:col-span-2 lg:col-span-2">
-              <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold mb-3 sm:mb-4 bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent">
-                INVESTIN BIHAR
-              </h3>
+              <div className="mb-3 sm:mb-4">
+                <img
+                  src="/invest-bihar-logo-white.png"
+                  alt="Invest in Bihar - Investment Opportunities in Bihar State"
+                  className="h-12 sm:h-16 lg:h-20 w-auto"
+                  priority
+                />
+              </div>
               <p className="text-gray-300 mb-4 sm:mb-6 leading-relaxed text-sm sm:text-base">
                 Powered by CA Abhishek Sagar
               </p>
@@ -1242,7 +1239,7 @@ export default function InvestBiharLanding() {
                   <div className="p-1.5 sm:p-2 bg-blue-600 rounded-lg">
                     <Mail className="w-3 h-3 sm:w-4 sm:h-4" />
                   </div>
-                  <span className="text-gray-300 text-sm sm:text-base">caabhisheksagar@gmail.com</span>
+                  <span className="text-gray-300 text-sm sm:text-base">Abhishekkumar82673@gmail.com</span>
                 </div>
                 <div className="flex items-center space-x-3">
                   <div className="p-1.5 sm:p-2 bg-blue-600 rounded-lg">
@@ -1276,11 +1273,7 @@ export default function InvestBiharLanding() {
                   Contact Us
                 </Button>
               </Link>
-              <Link
-                href="https://calendly.com/caabhisheksagar/30min"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <Link href="https://calendly.com/caabhisheksagar/30min" target="_blank" rel="noopener noreferrer">
                 <Button className="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 w-full mb-3 sm:mb-4 transition-all duration-300 hover:scale-105 text-sm sm:text-base py-2 sm:py-3">
                   <Calendar className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
                   <span className="hidden sm:inline">BOOK APPOINTMENT</span>
