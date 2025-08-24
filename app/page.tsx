@@ -1267,7 +1267,7 @@ export default function InvestBiharLanding() {
 
             <div>
               <h4 className="text-base sm:text-lg font-semibold mb-4 sm:mb-6">Get Started</h4>
-              <Link href="mailto:Abhishekkumar82673@gmail.com">
+              <Link href="mailto:caabhisheksagar@gmail.com">
                 <Button className="bg-gradient-to-r from-blue-500 to-indigo-500 hover:from-blue-600 hover:to-indigo-600 w-full mb-3 sm:mb-4 transition-all duration-300 hover:scale-105 text-sm sm:text-base py-2 sm:py-3">
                   <Mail className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
                   Contact Us
