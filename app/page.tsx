@@ -81,7 +81,7 @@ export default function InvestBiharLanding() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100">
       {/* Header */}
-      <header className="fixed top-0 w-full z-50 backdrop-blur-md bg-white/100 border-b border-white/20 shadow-lg">
+      <header className="fixed top-0 w-full z-50 backdrop-blur-md bg-white/95 border-b border-gray-200/50 shadow-lg">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-4 lg:space-x-15">
@@ -135,7 +135,7 @@ export default function InvestBiharLanding() {
               </nav>
             </div>
             <Link href="https://calendly.com/caabhisheksagar/30min" target="_blank" rel="noopener noreferrer">
-              <Button className="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 text-xs sm:text-sm px-3 sm:px-4 py-2">
+              <Button className="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 text-xs sm:text-sm px-3 sm:px-4 py-2 border-0 relative z-10">
                 <Calendar className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
                 <span className="hidden sm:inline">BOOK AN APPOINTMENT</span>
                 <span className="sm:hidden">BOOK</span>
@@ -171,18 +171,18 @@ export default function InvestBiharLanding() {
               </div>
 
               <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-bold mb-4 sm:mb-6 text-white leading-tight">
-                BIHAR: A LAND OF
+                INVEST IN BIHAR: STARTUP &
                 <br />
-                <span className="bg-gradient-to-r from-orange-400 via-yellow-400 to-orange-500 bg-clip-text text-transparent  ">
-                  EMERGING OPPORTUNITIES
+                <span className="bg-gradient-to-r from-orange-400 via-yellow-400 to-orange-500 bg-clip-text text-transparent">
+                  BUSINESS OPPORTUNITIES
                 </span>
               </h1>
 
               <p className="text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl mb-6 sm:mb-8 text-blue-100 max-w-3xl mx-auto leading-relaxed px-2">
-                Positioned at the Heart of India's Growth Story
+                Premier Bihar Investment Consultant for Startup Registration, GST Registration & Business Setup
                 <br />
                 <span className="text-xs sm:text-sm md:text-base lg:text-lg text-blue-200">
-                  Where tradition meets innovation, and opportunities are limitless
+                  Expert guidance for BIADA land, government schemes, and investment ideas in Bihar
                 </span>
               </p>
 
@@ -234,7 +234,7 @@ export default function InvestBiharLanding() {
                 <Button
                   size="lg"
                   variant="outline"
-                  className="w-full sm:w-auto border-2 border-white/30 hover:bg-white/10 backdrop-blur-sm transition-all duration-300 hover:scale-105 text-sm sm:text-base lg:text-lg px-6 sm:px-8 py-3 sm:py-4 bg-transparent text-white"
+                  className="w-full sm:w-auto border-2 border-white bg-white/20 hover:bg-white/30 backdrop-blur-sm transition-all duration-300 hover:scale-105 text-sm sm:text-base lg:text-lg px-6 sm:px-8 py-3 sm:py-4 text-gray-900 hover:text-gray-800"
                 >
                   Explore Opportunities
                 </Button>
@@ -260,10 +260,11 @@ export default function InvestBiharLanding() {
               <span className="text-blue-800 text-xs sm:text-sm font-medium">Key Highlights</span>
             </div>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold mb-3 sm:mb-4 bg-gradient-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent">
-              Why Choose Bihar?
+              Why Invest in Bihar? Top Investment Ideas & Opportunities
             </h2>
             <p className="text-base sm:text-lg lg:text-xl text-gray-600 max-w-2xl mx-auto px-4">
-              Discover the compelling reasons that make Bihar India's most promising investment destination
+              Discover compelling investment ideas in Bihar with expert business consultant support and government
+              schemes
             </p>
           </div>
 
@@ -393,10 +394,10 @@ export default function InvestBiharLanding() {
               <span className="text-blue-800 text-sm font-medium">Investment Opportunities</span>
             </div>
             <h2 className="text-4xl lg:text-5xl font-bold mb-4 bg-gradient-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent">
-              Explore Investible Sectors
+              Investment Ideas in Bihar - Explore Profitable Sectors
             </h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Discover high-potential sectors with government support and attractive incentives
+              High-potential investment opportunities in Bihar with startup support and government incentives
             </p>
           </div>
 
@@ -586,10 +587,10 @@ export default function InvestBiharLanding() {
               <span className="text-blue-800 text-xs sm:text-sm font-medium">Our Services</span>
             </div>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold mb-3 sm:mb-4 bg-gradient-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent">
-              Comprehensive Investment Support
+              Bihar Investment Consultant - Complete Business Setup Services
             </h2>
             <p className="text-base sm:text-lg lg:text-xl text-gray-600 max-w-2xl mx-auto px-4">
-              End-to-end services to ensure your investment journey is smooth and successful
+              Startup registration, GST registration, ITR filing, trademark search & BIADA land assistance in Bihar
             </p>
           </div>
 
@@ -598,32 +599,32 @@ export default function InvestBiharLanding() {
             {[
               {
                 icon: Search,
-                title: "Investor Targeting",
-                desc: "Global investor engagement based on Bihar's sectoral strength. Tailored opportunities for startups, MSMEs, and global corporations.",
+                title: "Startup Registration Bihar",
+                desc: "Complete startup registration services in Bihar including company incorporation, startup India registration, and business licensing support.",
                 color: "from-blue-500 to-blue-600",
               },
               {
                 icon: Megaphone,
-                title: "Investment Promotion",
-                desc: "Showcasing Bihar at national & international summits. State-led delegations, investor meets, and trade roadshows.",
+                title: "GST Registration & ITR Filing",
+                desc: "Expert GST registration services, ITR filing assistance, and ongoing tax compliance support for Bihar businesses.",
                 color: "from-green-500 to-green-600",
               },
               {
                 icon: FileText,
-                title: "Policy Intelligence",
-                desc: "Access to detailed State & Central policy guides. Sectoral reports, plug-and-play business models with funding visibility.",
+                title: "BIADA Land & Government Schemes",
+                desc: "BIADA land acquisition support, government schemes guidance, and Bihar investment scheme consultation services.",
                 color: "from-purple-500 to-purple-600",
               },
               {
                 icon: Building,
-                title: "Investor Facilitation",
-                desc: "End-to-end support for Land Identification, Regulatory Clearances, Government Incentives, and Strategic location analysis.",
+                title: "Business Consultant Bihar",
+                desc: "End-to-end business consultation for establishing business in Bihar including location analysis and regulatory clearances.",
                 color: "from-orange-500 to-orange-600",
               },
               {
                 icon: HandHeart,
-                title: "Post-Investment Support",
-                desc: "Operational assistance, reinvestment & expansion support, escalation handling and Government coordination.",
+                title: "Trademark Search & IP Services",
+                desc: "Comprehensive trademark search, registration services, and intellectual property protection for Bihar startups and businesses.",
                 color: "from-red-500 to-red-600",
               },
             ].map((service, index) => (
@@ -641,11 +642,11 @@ export default function InvestBiharLanding() {
             ))}
 
             <div className="group cursor-pointer" onClick={() => setShowAllServices(!showAllServices)}>
-              <div className="backdrop-blur-xl bg-white/70 rounded-2xl sm:rounded-3xl border border-white/20 shadow-lg hover:shadow-2xl transition-all duration-500 hover:scale-105 p-4 sm:p-6 lg:p-8 h-full flex items-center justify-center">
+              <div className="backdrop-blur-xl bg-gray-100 rounded-2xl sm:rounded-3xl border border-white/20 shadow-lg hover:shadow-2xl transition-all duration-500 hover:scale-105 p-4 sm:p-6 lg:p-8 h-full flex items-center justify-center">
                 <div className="text-center">
                   <div className="p-3 sm:p-4 bg-gradient-to-r from-gray-500 to-gray-600 rounded-xl sm:rounded-2xl w-fit mx-auto mb-4 sm:mb-6 group-hover:scale-110 transition-transform duration-300">
                     <ChevronRight
-                      className={`w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8 text-white transition-transform duration-300 ${showAllServices ? "rotate-90" : ""}`}
+                      className={`w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:w-8 text-white transition-transform duration-300 ${showAllServices ? "rotate-90" : ""}`}
                     />
                   </div>
                   <Button className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-lg hover:shadow-xl transition-all duration-300 px-4 sm:px-6 py-2 sm:py-3 pointer-events-none">
@@ -1173,20 +1174,24 @@ export default function InvestBiharLanding() {
       <section className="py-20 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-blue-900 via-blue-800 to-indigo-900">
           <div className="absolute inset-0 bg-[url('/placeholder-u8gln.png')] bg-cover bg-center opacity-20"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-blue-900/90 to-blue-800/80"></div>
         </div>
 
         <div className="container mx-auto px-4 relative z-10">
-          <div className="backdrop-blur-xl bg-white/10 rounded-3xl border border-white/20 shadow-2xl p-12 text-center max-w-4xl mx-auto">
-            <div className="inline-flex items-center space-x-2 bg-orange-500/20 backdrop-blur-sm rounded-full px-4 py-2 mb-6 border border-orange-300/30">
-              <Star className="w-4 h-4 text-orange-400" />
-              <span className="text-orange-100 text-sm font-medium">Ready to Start?</span>
+          <div className="backdrop-blur-xl bg-black/20 rounded-3xl border border-white/30 shadow-2xl p-12 text-center max-w-4xl mx-auto">
+            <div className="inline-flex items-center space-x-2 bg-orange-500/30 backdrop-blur-sm rounded-full px-4 py-2 mb-6 border border-orange-300/50">
+              <Star className="w-4 h-4 text-orange-300" />
+              <span className="text-orange-200 text-sm font-medium">Ready to Start?</span>
             </div>
 
-            <h2 className="text-4xl lg:text-5xl font-bold mb-6 text-white">Ready to Invest in Bihar?</h2>
-            <p className="text-xl mb-8 text-blue-100 max-w-2xl mx-auto leading-relaxed">
-              Discover live projects, explore incentives, and meet our investment experts.
+            <h2 className="text-4xl lg:text-5xl font-bold mb-6 text-white">
+              Ready to Start Your Investment Journey in Bihar?
+            </h2>
+            <p className="text-xl mb-8 text-gray-100 max-w-2xl mx-auto leading-relaxed">
+              Connect with Bihar's leading investment consultant for startup registration, business setup, and
+              investment opportunities.
               <br />
-              <span className="text-lg">Your success story begins here.</span>
+              <span className="text-lg text-gray-200">Your Bihar investment success story begins here.</span>
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -1203,7 +1208,7 @@ export default function InvestBiharLanding() {
               <Button
                 size="lg"
                 variant="outline"
-                className="border-2 border-white/30 hover:bg-white/10 backdrop-blur-sm transition-all duration-300 hover:scale-105 text-lg px-8 py-4 bg-transparent text-white"
+                className="border-2 border-white bg-white text-gray-900 hover:bg-gray-100 hover:text-gray-800 transition-all duration-300 hover:scale-105 text-lg px-8 py-4"
               >
                 KNOW MORE
               </Button>
@@ -1218,11 +1223,12 @@ export default function InvestBiharLanding() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 mb-8 sm:mb-12">
             <div className="sm:col-span-2 lg:col-span-2">
               <div className="mb-3 sm:mb-4">
-                <img
+                <Image
                   src="/invest-bihar-logo-white.png"
                   alt="Invest in Bihar - Investment Opportunities in Bihar State"
+                  width={300}
+                  height={100}
                   className="h-12 sm:h-16 lg:h-20 w-auto"
-                  priority
                 />
               </div>
               <p className="text-gray-300 mb-4 sm:mb-6 leading-relaxed text-sm sm:text-base">
@@ -1239,7 +1245,7 @@ export default function InvestBiharLanding() {
                   <div className="p-1.5 sm:p-2 bg-blue-600 rounded-lg">
                     <Mail className="w-3 h-3 sm:w-4 sm:h-4" />
                   </div>
-                  <span className="text-gray-300 text-sm sm:text-base">Abhishekkumar82673@gmail.com</span>
+                  <span className="text-gray-300 text-sm sm:text-base">caabhisheksagar@gmail.com</span>
                 </div>
                 <div className="flex items-center space-x-3">
                   <div className="p-1.5 sm:p-2 bg-blue-600 rounded-lg">
@@ -1267,7 +1273,7 @@ export default function InvestBiharLanding() {
 
             <div>
               <h4 className="text-base sm:text-lg font-semibold mb-4 sm:mb-6">Get Started</h4>
-              <Link href="mailto:caabhisheksagar@gmail.com">
+              <Link href="mailto:Abhishekkumar82673@gmail.com">
                 <Button className="bg-gradient-to-r from-blue-500 to-indigo-500 hover:from-blue-600 hover:to-indigo-600 w-full mb-3 sm:mb-4 transition-all duration-300 hover:scale-105 text-sm sm:text-base py-2 sm:py-3">
                   <Mail className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
                   Contact Us
@@ -1317,7 +1323,66 @@ export default function InvestBiharLanding() {
                   </Link>
                 </div>
               </div>
-              <p className="text-gray-400 text-xs sm:text-sm">© 2025 Invest In Bihar. All Rights Reserved.</p>
+              <p className="text-gray-400 text-xs sm:text-sm">
+                © 2025 Invest In Bihar | All Rights Reserved. Design By{" "}
+                <a
+                  href="https://www.bluebeammedia.in/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="neon-border"
+                >
+                  BlueBeamMedia
+                </a>
+              </p>
+
+              <style jsx>{`
+  @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@500&display=swap");
+
+  .neon-border {
+    font-family: "Poppins", sans-serif;
+    font-weight: 500;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 12px;
+    background: #000; /* inner black */
+    position: relative;
+    display: inline-block;
+    text-decoration: none;
+    z-index: 1;
+  }
+
+  .neon-border::before {
+    content: "";
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    right: -3px;
+    bottom: -3px;
+    border-radius: 14px;
+    background: #000;
+    border: 2px solid #001eff; /* outer neon blue */
+    box-shadow: 0 0 10px #001eff, 0 0 20px #001eff;
+    z-index: -2;
+  }
+
+  .neon-border::after {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: -6px;
+    right: -6px;
+    bottom: -6px;
+    border-radius: 16px;
+    border: 1px solid rgba(0, 30, 255, 0.6); /* faint outer glow */
+    box-shadow: 0 0 20px rgba(0, 30, 255, 0.6);
+    z-index: -3;
+  }
+
+  .neon-border:hover {
+    color: #61a0ff;
+    text-shadow: 0 0 5px #61a0ff, 0 0 10px #61a0ff;
+  }
+`}</style>
             </div>
           </div>
         </div>

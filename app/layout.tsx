@@ -7,20 +7,20 @@ import { Suspense } from "react"
 import "./globals.css"
 
 export const metadata: Metadata = {
-  title: "Invest in Bihar | Business, Startup & Industrial Opportunities in Bihar",
+  title: "Invest in Bihar | Business Registration, Startup Opportunities & Investment Ideas in Bihar",
   description:
-    "Invest in Bihar for endless opportunities in business, startups, agriculture, IT, and industries. Explore Bihar's growth, policies, and investment support.",
+    "Invest in Bihar for business opportunities, startup registration, GST registration, ITR filing, trademark search. Expert Bihar investment consultant for BIADA land, government schemes & investment ideas in India.",
   keywords:
-    "Invest in Bihar, Bihar business opportunities, startup in Bihar, industries in Bihar, Bihar industrial growth, investment in Bihar, Bihar economy, Bihar startup policy",
+    "Invest in Bihar, Invest Bihar, Invest India, How to Make investment, Investment Idea In Bihar, Investment Idea, Investment Idea In India, Startup India, Startup Bihar, Startup Opportunity In Bihar, Startup Opportunity In India, BIADA Land In Bihar, Bihar business opportunities, startup registration Bihar, GST registration Bihar, ITR Filling, Trade mark Search, business consultant Bihar, government schemes Bihar, Bihar Investment Scheme, Process to established Business In Bihar, Bihar Investment Consultant, startup registration Bihar, Bihar industrial growth, investment in Bihar, Bihar economy, Bihar startup policy",
   authors: [{ name: "Invest in Bihar" }],
   creator: "Invest in Bihar",
   publisher: "Invest in Bihar",
   robots: "index, follow",
   viewport: "width=device-width, initial-scale=1",
   openGraph: {
-    title: "Invest in Bihar | Business & Industrial Opportunities",
+    title: "Invest in Bihar | Startup Registration & Business Consultant Services",
     description:
-      "Discover why Bihar is India's next investment hub. Agriculture, IT, manufacturing & startups – all supported by government policies.",
+      "Premier Bihar investment consultant offering startup registration, GST registration, ITR filing, trademark search & BIADA land assistance. Discover investment opportunities in Bihar with government schemes support.",
     type: "website",
     url: "https://www.investinbihar.com",
     siteName: "Invest in Bihar",
@@ -36,9 +36,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Invest in Bihar | Business & Industrial Opportunities",
+    title: "Invest in Bihar | Business Registration & Investment Consultant",
     description:
-      "Discover why Bihar is India's next investment hub. Agriculture, IT, manufacturing & startups – all supported by government policies.",
+      "Expert Bihar investment consultant for startup registration, GST registration, ITR filing & business opportunities. Get BIADA land assistance & government schemes guidance.",
     images: ["/cityscape-twilight.png"],
     creator: "@InvestInBihar",
   },
@@ -65,17 +65,28 @@ export default function RootLayout({
         <meta name="theme-color" content="#1e40af" />
         <meta name="msapplication-TileColor" content="#1e40af" />
         <link rel="canonical" href="https://www.investinbihar.com" />
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-51L80MMETR"></script>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', 'G-51L80MMETR');
+            `,
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Organization",
-              name: "Invest in Bihar",
+              name: "Invest in Bihar - Bihar Investment Consultant",
               url: "https://www.investinbihar.com",
               logo: "https://www.investinbihar.com/logo.png",
               description:
-                "Bihar's premier investment facilitation platform connecting investors with opportunities in agriculture, IT, manufacturing, and startups.",
+                "Premier Bihar investment consultant providing startup registration, GST registration, ITR filing, trademark search, BIADA land assistance and comprehensive business consultation services for investment opportunities in Bihar.",
               address: {
                 "@type": "PostalAddress",
                 addressLocality: "Patna",
@@ -103,10 +114,18 @@ export default function RootLayout({
               },
               knowsAbout: [
                 "Bihar Investment Opportunities",
-                "Startup Ecosystem Bihar",
-                "Industrial Development Bihar",
-                "Agriculture Investment Bihar",
-                "IT Sector Bihar",
+                "Startup Registration Bihar",
+                "GST Registration Bihar",
+                "ITR Filing Services",
+                "Trademark Search Bihar",
+                "BIADA Land Bihar",
+                "Business Consultant Bihar",
+                "Government Schemes Bihar",
+                "Bihar Investment Scheme",
+                "Process to Establish Business In Bihar",
+                "Startup Opportunity In Bihar",
+                "Investment Ideas In Bihar",
+                "Investment Ideas In India",
               ],
             }),
           }}
