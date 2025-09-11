@@ -1,5 +1,5 @@
 import type React from "react"
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import { GeistSans } from "geist/font/sans"
 import { GeistMono } from "geist/font/mono"
 import { Analytics } from "@vercel/analytics/next"
@@ -16,7 +16,6 @@ export const metadata: Metadata = {
   creator: "Invest in Bihar",
   publisher: "Invest in Bihar",
   robots: "index, follow",
-  viewport: "width=device-width, initial-scale=1",
   openGraph: {
     title: "Invest in Bihar | Startup Registration & Business Consultant Services",
     description:
@@ -52,6 +51,11 @@ export const metadata: Metadata = {
     ICBM: "25.0961, 85.3131",
   },
     generator: 'v0.app'
+}
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
 }
 
 export default function RootLayout({

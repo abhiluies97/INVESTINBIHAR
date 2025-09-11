@@ -3,6 +3,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
+export const dynamic = "force-dynamic"
 export const revalidate = 60
 
 export const metadata = {
@@ -11,7 +12,13 @@ export const metadata = {
 }
 
 export default async function TestPage() {
-  const updates = await fetchLatestUpdates()
+  let updates = []
+  try {
+    updates = await fetchLatestUpdates()
+  } catch (error) {
+    console.error("Failed to fetch updates:", error)
+    // Return empty array to show empty state instead of crashing
+  }
 
   return (
     <main className="mx-auto w-full max-w-5xl px-4 py-10">

@@ -4,6 +4,7 @@ import { fetchLatestUpdates } from "@/lib/sanity"
 import { Card, CardHeader, CardTitle, CardContent, CardFooter } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 
+export const dynamic = "force-dynamic"
 // Revalidate ISR every minute
 export const revalidate = 60
 
@@ -29,7 +30,13 @@ function normalizeUrl(url?: string) {
 }
 
 export default async function LatestUpdatesPage() {
-  const updates = await fetchLatestUpdates()
+  let updates = []
+  try {
+    updates = await fetchLatestUpdates()
+  } catch (error) {
+    console.error("Failed to fetch updates:", error)
+    // Return empty array to show empty state instead of crashing
+  }
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-12">
