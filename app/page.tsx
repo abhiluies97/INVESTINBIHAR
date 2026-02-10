@@ -73,10 +73,29 @@ function AnimatedCounter({ end, duration = 2000, suffix = "" }: { end: number; d
 export default function InvestBiharLanding() {
   const [isVisible, setIsVisible] = useState(false)
   const [showAllServices, setShowAllServices] = useState(false)
+  const [timeLeft, setTimeLeft] = useState(300) // 5 minutes in seconds
+  const [showError, setShowError] = useState(true)
 
   useEffect(() => {
     setIsVisible(true)
   }, [])
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setTimeLeft((prev) => {
+        if (prev <= 1) {
+          clearInterval(timer)
+          return 0
+        }
+        return prev - 1
+      })
+    }, 1000)
+
+    return () => clearInterval(timer)
+  }, [])
+
+  const minutes = Math.floor(timeLeft / 60)
+  const seconds = timeLeft % 60
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100">
@@ -145,8 +164,43 @@ export default function InvestBiharLanding() {
         </div>
       </header>
 
-      {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16 sm:pt-20">
+      {/* Error Popup */}
+      {showError && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-40 p-4">
+          <div className="bg-white rounded-2xl shadow-2xl p-6 sm:p-8 max-w-sm w-full animate-pulse">
+            <div className="flex items-center space-x-3 mb-4">
+              <div className="w-10 h-10 bg-red-500 rounded-full flex items-center justify-center flex-shrink-0">
+                <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4v.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <h3 className="text-lg sm:text-xl font-bold text-gray-900">Error Alert</h3>
+            </div>
+            <p className="text-gray-600 mb-6 text-sm sm:text-base">
+              Something went wrong. Please check your connection and try again.
+            </p>
+            <button
+              onClick={() => setShowError(false)}
+              className="w-full bg-red-500 hover:bg-red-600 text-white font-semibold py-2 sm:py-3 rounded-lg transition-colors duration-300"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Timer Display */}
+      <div className="fixed top-20 sm:top-24 left-1/2 transform -translate-x-1/2 z-30 bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl px-6 sm:px-8 py-4 sm:py-5 border border-gray-200">
+        <div className="text-center">
+          <p className="text-gray-600 text-xs sm:text-sm font-medium mb-2">Time Remaining</p>
+          <div className="text-2xl sm:text-3xl font-bold text-blue-600">
+            {String(minutes).padStart(2, "0")}:{String(seconds).padStart(2, "0")}
+          </div>
+        </div>
+      </div>
+
+      {/* Hero Section - Hidden */}
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16 sm:pt-20 hidden">
         {/* Background with animated gradient */}
         <div className="absolute inset-0 bg-gradient-to-br from-blue-900 via-blue-800 to-indigo-900">
           <div className="absolute inset-0 bg-[url('/cityscape-twilight.png')] bg-cover bg-center opacity-70"></div>
@@ -251,8 +305,8 @@ export default function InvestBiharLanding() {
         </div>
       </section>
 
-      {/* Key Highlights */}
-      <section className="py-12 sm:py-16 lg:py-20 relative">
+      {/* Key Highlights - Hidden */}
+      <section className="py-12 sm:py-16 lg:py-20 relative hidden">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-8 sm:mb-12 lg:mb-16">
             <div className="inline-flex items-center space-x-2 bg-blue-100 rounded-full px-3 sm:px-4 py-1.5 sm:py-2 mb-3 sm:mb-4">
@@ -385,8 +439,8 @@ export default function InvestBiharLanding() {
         </div>
       </section>
 
-      {/* Investible Sectors */}
-      <section id="sectors" className="py-20 bg-gradient-to-br from-gray-50 to-blue-50">
+      {/* Investible Sectors - Hidden */}
+      <section id="sectors" className="py-20 bg-gradient-to-br from-gray-50 to-blue-50 hidden">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
             <div className="inline-flex items-center space-x-2 bg-blue-100 rounded-full px-4 py-2 mb-4">
@@ -475,8 +529,8 @@ export default function InvestBiharLanding() {
         </div>
       </section>
 
-      {/* Latest Updates */}
-      <section className="py-20">
+      {/* Latest Updates - Hidden */}
+      <section className="py-20 hidden">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             {/* Investment Opportunity Card */}
@@ -578,8 +632,8 @@ export default function InvestBiharLanding() {
         </div>
       </section>
 
-      {/* Our Services */}
-      <section id="services" className="py-12 sm:py-16 lg:py-20 bg-gradient-to-br from-gray-50 to-blue-50">
+      {/* Our Services - Hidden */}
+      <section id="services" className="py-12 sm:py-16 lg:py-20 bg-gradient-to-br from-gray-50 to-blue-50 hidden">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-8 sm:mb-12 lg:mb-16">
             <div className="inline-flex items-center space-x-2 bg-blue-100 rounded-full px-3 sm:px-4 py-1.5 sm:py-2 mb-3 sm:mb-4">
@@ -1123,8 +1177,8 @@ export default function InvestBiharLanding() {
         </div>
       </section>
 
-      {/* Knowledge Resources */}
-      <section id="resources" className="py-20">
+      {/* Knowledge Resources - Hidden */}
+      <section id="resources" className="py-20 hidden">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
             <div className="inline-flex items-center space-x-2 bg-blue-100 rounded-full px-4 py-2 mb-4">
@@ -1170,8 +1224,8 @@ export default function InvestBiharLanding() {
         </div>
       </section>
 
-      {/* Ready to Invest CTA */}
-      <section className="py-20 relative overflow-hidden">
+      {/* Ready to Invest CTA - Hidden */}
+      <section className="py-20 relative overflow-hidden hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-blue-900 via-blue-800 to-indigo-900">
           <div className="absolute inset-0 bg-[url('/placeholder-u8gln.png')] bg-cover bg-center opacity-20"></div>
           <div className="absolute inset-0 bg-gradient-to-t from-blue-900/90 to-blue-800/80"></div>
@@ -1217,8 +1271,8 @@ export default function InvestBiharLanding() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer id="contact" className="bg-gray-900 text-white py-8 sm:py-12 lg:py-16">
+      {/* Footer - Hidden */}
+      <footer id="contact" className="bg-gray-900 text-white py-8 sm:py-12 lg:py-16 hidden">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 mb-8 sm:mb-12">
             <div className="sm:col-span-2 lg:col-span-2">
