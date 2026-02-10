@@ -99,70 +99,7 @@ export default function InvestBiharLanding() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100">
-      {/* Header */}
-      <header className="fixed top-0 w-full z-50 backdrop-blur-md bg-white/95 border-b border-gray-200/50 shadow-lg">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-4 lg:space-x-15">
-              <div className="flex items-center">
-                <Image
-                  src="/invest-bihar-logo.png"
-                  alt="Invest in Bihar Logo"
-                  width={180}
-                  height={60}
-                  className="h-8 sm:h-10 lg:h-12 w-auto"
-                  priority={true}
-                />
-              </div>
-              <nav className="hidden lg:flex space-x-4 xl:space-x-6">
-                <Link
-                  href="#"
-                  className="text-sm xl:text-base text-gray-700 hover:text-blue-600 transition-all duration-300 hover:scale-105"
-                >
-                  Home
-                </Link>
-                <Link
-                  href="#sectors"
-                  className="text-sm xl:text-base text-gray-700 hover:text-blue-600 transition-all duration-300 hover:scale-105"
-                >
-                  Investible Sectors
-                </Link>
-                <Link
-                  href="#policies"
-                  className="text-sm xl:text-base text-gray-700 hover:text-blue-600 transition-all duration-300 hover:scale-105"
-                >
-                  Policies
-                </Link>
-                <Link
-                  href="#services"
-                  className="text-sm xl:text-base text-gray-700 hover:text-blue-600 transition-all duration-300 hover:scale-105"
-                >
-                  Services
-                </Link>
-                <Link
-                  href="#resources"
-                  className="text-sm xl:text-base text-gray-700 hover:text-blue-600 transition-all duration-300 hover:scale-105"
-                >
-                  Resources
-                </Link>
-                <Link
-                  href="#contact"
-                  className="text-sm xl:text-base text-gray-700 hover:text-blue-600 transition-all duration-300 hover:scale-105"
-                >
-                  Contact
-                </Link>
-              </nav>
-            </div>
-            <Link href="https://calendly.com/caabhisheksagar/30min" target="_blank" rel="noopener noreferrer">
-              <Button className="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 text-xs sm:text-sm px-3 sm:px-4 py-2 border-0 relative z-10">
-                <Calendar className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
-                <span className="hidden sm:inline">BOOK AN APPOINTMENT</span>
-                <span className="sm:hidden">BOOK</span>
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </header>
+
 
       {/* Error Popup */}
       {showError && (
@@ -190,10 +127,10 @@ export default function InvestBiharLanding() {
       )}
 
       {/* Timer Display */}
-      <div className="fixed top-20 sm:top-24 left-1/2 transform -translate-x-1/2 z-30 bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl px-6 sm:px-8 py-4 sm:py-5 border border-gray-200">
+      <div className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-30 bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl px-6 sm:px-8 py-4 sm:py-5 border border-gray-200">
         <div className="text-center">
           <p className="text-gray-600 text-xs sm:text-sm font-medium mb-2">Time Remaining</p>
-          <div className="text-2xl sm:text-3xl font-bold text-blue-600">
+          <div className="text-4xl sm:text-5xl font-bold text-blue-600">
             {String(minutes).padStart(2, "0")}:{String(seconds).padStart(2, "0")}
           </div>
         </div>
